@@ -242,6 +242,7 @@ const Home: React.FC = () => {
       <img
         src="/images/different-types-porridge-with-vegetables-plate-with-rice-bowls-table.jpg"
         alt="Different types of porridge with vegetables and rice bowls on a table"
+        loading="eager"
       />
       <h3>Real Food Variety</h3>
     </div>
@@ -250,6 +251,7 @@ const Home: React.FC = () => {
       <img
         src="/images/man-eating-big-hamburger.jpg"
         alt="Man eating a big hamburger"
+        loading="eager"
       />
       <h3>Flexible Eating</h3>
     </div>
@@ -261,6 +263,7 @@ const Home: React.FC = () => {
       <img
         src="/images/meal-planning-clipboard-food-arrangement.jpg"
         alt="Meal planning with healthy food arrangement"
+        loading="eager"
       />
       <h3>Personalized Meal Planning</h3>
     </div>
@@ -269,6 +272,7 @@ const Home: React.FC = () => {
       <img
         src="/images/healthy-meal-food-arrangement.jpg"
         alt="Healthy meal food arrangement"
+        loading="eager"
       />
       <h3>Balanced & Nutritious Meals</h3>
     </div>
@@ -280,6 +284,7 @@ const Home: React.FC = () => {
       <img
         src="/images/side-view-woman-doing-sport-with-stats.jpg"
         alt="Side view of woman exercising with fitness stats"
+        loading="eager"
       />
       <h3>Progress Tracking</h3>
     </div>
@@ -288,6 +293,7 @@ const Home: React.FC = () => {
       <img
         src="/images/couple-home-spending-time-together.jpg"
         alt="Couple spending time together at home"
+        loading="eager"
       />
       <h3>Lifestyle Support</h3>
     </div>
@@ -299,6 +305,7 @@ const Home: React.FC = () => {
       <img
         src="/images/young-adult-enjoying-yoga-nature.jpg"
         alt="Young adult enjoying yoga in nature"
+        loading="eager"
       />
       <h3>Mind–Body Wellness</h3>
     </div>
@@ -307,6 +314,7 @@ const Home: React.FC = () => {
       <img
         src="/images/medium-shot-black-woman-relaxing-home (2).jpg"
         alt="Black woman relaxing at home"
+        loading="eager"
       />
       <h3>Accountability</h3>
     </div>

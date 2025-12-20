@@ -1,7 +1,18 @@
 import ResultsPreview from "../ResultsPreview";
 
 export default function Testimonials() {
-  return <><section className="our-story">
+  return <><div className="about-hero-bg">
+  <div className="about-hero-overlay">
+    <div className="about-hero-content">
+      <h1>Move Better. Feel Stronger.</h1>
+      <p>Sustainable fitness built for real life.</p>
+    </div>
+  </div>
+</div>
+
+
+  
+  <section className="our-story">
   <div className="our-story-container">
     <h2 className="section-title">Our Story</h2>
 

@@ -36,6 +36,13 @@ const programData = [
     desc: "Strength-focused training tailored for men.",
     vip: false,
   },
+   {
+    id: 7,
+    title: "3 Months Group Program",
+    price: "₦20,000",
+    desc: "Long-term group program for lasting results.",
+    vip: false,
+  },
   {
     id: 6,
     title: "4 Weeks Boss VIP Coaching",
@@ -43,13 +50,7 @@ const programData = [
     desc: "One-on-one personalized coaching and accountability.",
     vip: true,
   },
-  {
-    id: 7,
-    title: "3 Months Group Program",
-    price: "₦20,000",
-    desc: "Long-term group program for lasting results.",
-    vip: false,
-  },
+ 
   {
     id: 8,
     title: "3 Months Private VIP",
@@ -81,16 +82,16 @@ const Programs = () => {
                 item.vip ? "vip-highlight" : ""
               }`}
             >
-              {item.vip && <span className="premium-tag">PREMIUM</span>}
+              {item.vip && <span className="premium-tag"></span>}
               <h4>{item.title}</h4>
               <p className="price">{item.price}</p>
               <p className="description">{item.desc}</p>
-              <button
+              {/* <button
                 className="join-btn"
                 aria-label={`Join ${item.title}`}
               >
                 {item.vip ? "Apply for VIP" : "Get Started"}
-              </button>
+              </button> */}
             </div>
             
           ))}

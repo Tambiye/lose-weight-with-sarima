@@ -4,7 +4,7 @@ export default function Contact() {
       <div className="contact-info">
         <h2>CONTACT US</h2>
         <p>
-          We would love to hear from you. Reach out today and take the first step toward a healthier you.
+          We would love to hear from you. Reach out today and take the  first  <span className="highlight">step toward a healthier you.</span>
         </p>
 
        
@@ -22,14 +22,47 @@ export default function Contact() {
         </div>
         </div>
         <div className="contact-form-wrapper">
+       <form className="contact-form">
+  <div className="form-grid">
+    <div className="form-group">
+      <label>Full Name</label>
+      <input type="text" placeholder="John Doe" />
+    </div>
 
-        {/* Contact Form */}
-        <form className="contact-form">
-          <input type="text" placeholder="Your Name" />
-          <input type="email" placeholder="Your Email" />
-          <textarea placeholder="Your Message" rows={5}></textarea>
-          <button type="submit">Send Message</button>
-        </form>
+    <div className="form-group">
+      <label>Email Address</label>
+      <input type="email" placeholder="example@email.com" />
+    </div>
+
+    <div className="form-group">
+      <label>Subject</label>
+      <select aria-label="Subject">
+  <option>Select subject</option>
+  <option>Coaching Inquiry</option>
+  <option>Partnership</option>
+  <option>General Question</option>
+</select>
+
+    </div>
+
+    <div className="form-group">
+      <label>Custom Subject</label>
+      <input type="text" placeholder="Optional" />
+    </div>
+  </div>
+
+  <div className="form-group full-width">
+    <label>How can we help you?</label>
+    <textarea rows={5} placeholder="Write your message here..."></textarea>
+  </div>
+
+  <p className="form-note">
+    By submitting this form you agree to our <span>Privacy Policy</span>
+  </p>
+
+  <button type="submit">Send message</button>
+</form>
+
       </div>
     </section>
   </>;

@@ -1,34 +1,35 @@
+import { Target, CreditCard, Smartphone, Rocket } from "lucide-react";
 
 
 const BookingInstructions = () => {
   const steps = [
-    {
-      id: "01",
-      title: "Select Your Program",
-      desc: "Choose the weight loss or fitness program that best fits your goals from our curated list above.",
-      icon: "🎯"
-    },
-    {
-      id: "02",
-      title: "Secure Payment",
-      desc: "Transfer the program fee to our official business account. Secure and direct.",
-      isPayment: true,
-      icon: "💳"
-    },
-    {
-      id: "03",
-      title: "Send Proof",
-      desc: "Take a screenshot of your successful transaction and send it to our team on WhatsApp.",
-      hasAction: true,
-      icon: "📲"
-    },
-    {
-      id: "04",
-      title: "Get Started",
-      desc: "Our team will verify your payment and send you the onboarding kit to start your transformation.",
-      icon: "🚀"
-    }
-  ];
+  {
+    id: "01",
+    title: "Select Your Program",
+    desc: "Choose the weight loss or fitness program that best fits your goals from our curated list above.",
+    icon: Target,
+  },
+  {
+    id: "02",
+    title: "Secure Payment",
+    desc: "Transfer the program fee to our official business account. Secure and direct.",
+    isPayment: true,
+    icon: CreditCard,
+  },
+  {
+    id: "03",
+    title: "Send Proof",
+    desc: "Take a screenshot of your successful transaction and send it to our team on WhatsApp.",
+    hasAction: true,
+    icon: Smartphone,
+  },
+  {
+    id: "04",
+    title: "Get Started",
+    desc: "Our team will verify your payment and send you the onboarding kit to start your transformation.",
+    icon: Rocket,
+  },
+];
 
   return (
     <section className="booking-section">
@@ -44,7 +45,10 @@ const BookingInstructions = () => {
           {steps.map((step) => (
             <div key={step.id} className="step-card">
               <div className="step-number">{step.id}</div>
-              <div className="step-icon">{step.icon}</div>
+             <div className="step-icon">
+  <step.icon size={64} strokeWidth={1.8} />
+</div>
+
               <h3>{step.title}</h3>
               <p>{step.desc}</p>
 
