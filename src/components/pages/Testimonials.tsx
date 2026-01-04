@@ -4,7 +4,7 @@ export default function Testimonials() {
   return <><div className="about-hero-bg">
   <div className="about-hero-overlay">
     <div className="about-hero-content">
-      <h1>Move Better. Feel Stronger.</h1>
+      <h1>Move Better. <br />Feel Stronger.</h1>
       <p>Sustainable fitness built for real life.</p>
     </div>
   </div>

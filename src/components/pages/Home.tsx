@@ -29,7 +29,12 @@ const Home: React.FC = () => {
     <a href="/programs" className="hero-btn">
   JOIN THE PROGRAM
 </a>
-
+  <img
+    src="/images/sportwoman.jpg"
+    loading="lazy"
+    alt="Woman exercising"
+    className="hero-bg"
+  />
 
     <div className="rating">
      
@@ -98,26 +103,27 @@ const Home: React.FC = () => {
 <section className="why-choose">
   <div className="why-choose-wrapper">
 
-    <div className="why-choose-us-text">
-      <h2>What Sets Coach Amyra Apart</h2>
-      <p className="why-subtext">
-        Our coaching is built on
-        <span className="highlight2"> sustainable weight loss</span>,
-        <span className="highlight2"> discipline</span>, and
-        <span className="highlight2"> real-life results</span> — without pressure,
-        starvation, or unrealistic expectations.
-      </p>
-    </div>
+   <div className="why-choose-us-text">
+  <h2>What Sets Coach Amyra Apart</h2>
+  <p className="why-subtext">
+    Our coaching is built on
+    <span className="highlight2"> sustainable weight loss</span>,
+    <span className="highlight2"> discipline</span>, and
+    <span className="highlight2"> real-life results</span>
+    without pressure, starvation, or unrealistic expectations.
+  </p>
+</div>
+
 
     <div className="why-grid">
 
       <div className="why-card">
         <Salad className="why-icon" />
         <h4>No Starvation Diets</h4>
-        <p>
-          Lose weight while eating balanced, familiar meals — not extreme
-          restrictions.
-        </p>
+    <p>
+  Lose weight while eating balanced, familiar meals without extreme restrictions.
+</p>
+
       </div>
 
       <div className="why-card">
@@ -131,9 +137,9 @@ const Home: React.FC = () => {
       <div className="why-card">
         <Wallet className="why-icon" />
         <h4>Affordable Meal Plans</h4>
-        <p>
-          Realistic plans built around accessible local foods — no expensive diets.
-        </p>
+       <p>
+      Realistic plans built around accessible local foods with no expensive diets.
+    </p>
       </div>
 
       <div className="why-card">
@@ -155,9 +161,10 @@ const Home: React.FC = () => {
       <div className="why-card">
         <HeartHandshake className="why-icon" />
         <h4>Accountability & Support</h4>
-        <p>
-          You’re never alone — constant guidance to keep you motivated and on track.
-        </p>
+      <p>
+  You’re never alone with constant guidance to keep you motivated and on track.
+</p>
+
       </div>
 
     </div>
@@ -220,7 +227,7 @@ const Home: React.FC = () => {
 <div>
   <p className="intro">
     We offer <span className="highlight">guided online weight loss coaching</span> built to support your
-    <span className="highlight"> real lifestyle</span> — no starvation, no pressure, and no extreme rules.
+    <span className="highlight"> real lifestyle</span> with no starvation, no pressure, and no extreme rules.
   </p>
 
   <p className="closing">

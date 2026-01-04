@@ -1,4 +1,5 @@
-
+import { Link } from "react-router-dom";
+import { Instagram, Facebook, MessageCircle } from "lucide-react";
 const Footer = () => {
   return (
     <footer className="main-footer">
@@ -11,32 +12,42 @@ const Footer = () => {
             sustainable, and professional online coaching. 
             Your transformation starts here.
           </p>
-          <div className="social-links">
-            <a href="#" aria-label="Instagram">IG</a>
-            <a href="#" aria-label="Facebook">FB</a>
-            <a href="https://wa.me/2347036996389" aria-label="WhatsApp">WA</a>
+      <div className="social-links">
+            <a href="#" aria-label="Instagram">
+              <Instagram className="social-icon" />
+            </a>
+            <a href="#" aria-label="Facebook">
+              <Facebook className="social-icon" />
+            </a>
+   <a href="https://wa.me/2347036996389" aria-label="WhatsApp">
+  <MessageCircle className="social-icon whatsapp-icon" />
+</a>
+
           </div>
-        </div>
+          </div>
 
         {/* Quick Links Column */}
-        <div className="footer-column">
-          <h3>Quick Links</h3>
-          <ul>
-            <li><a href="#home">Home</a></li>
-            <li><a href="#programs">Programs</a></li>
-            <li><a href="#about">About Us</a></li>
-            <li><a href="#testimonials">Success Stories</a></li>
-          </ul>
-        </div>
+       
+
+<div className="footer-column">
+  <h3>Quick Links</h3>
+  <ul>
+    <li><Link to="/">Home</Link></li>
+    <li><Link to="/programs">Programs</Link></li>
+    <li><Link to="/testimonials">About Us</Link></li>
+    <li><Link to="/testimonials">Success Stories</Link></li>
+  </ul>
+</div>
+
 
         {/* Programs Column */}
         <div className="footer-column">
           <h3>Our Programs</h3>
           <ul>
-            <li><a href="#programs">21 Days Full Body</a></li>
-            <li><a href="#programs">4 Weeks Tummy Blast</a></li>
-            <li><a href="#programs">Men's Strength Class</a></li>
-            <li><a href="#programs">VIP Private Coaching</a></li>
+            <li><Link to="/programs">21 Days Full Body</Link></li>
+            <li><Link to="/programs">4 Weeks Tummy Blast</Link></li>
+            <li><Link to="/programs">Men's Strength Class</Link></li>
+            <li><Link to="/programs">VIP Private Coaching</Link></li>
           </ul>
         </div>
 

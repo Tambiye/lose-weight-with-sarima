@@ -1,5 +1,7 @@
 import { useState, useEffect } from "react";
 import { useLocation, Link } from "react-router-dom";
+import { Menu, X } from "lucide-react";
+
 
 function Navbar() {
   const location = useLocation();
@@ -43,14 +45,21 @@ function Navbar() {
           </h2>
         </div>
 
-        <div
+        {/* <div
           className={`hamburger ${isOpen ? "active" : ""}`}
           onClick={toggleMenu}
         >
           <div className="bar"></div>
           <div className="bar"></div>
           <div className="bar"></div>
-        </div>
+        </div> */}
+<button
+  className="hamburger"
+  onClick={toggleMenu}
+  aria-label="Toggle menu"
+>
+  {isOpen ? <X size={28} /> : <Menu size={28} />}
+</button>
 
         <ul className="nav-links">
           <li><Link to="/">Home</Link></li>

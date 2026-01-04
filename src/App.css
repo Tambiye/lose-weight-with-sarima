@@ -17,7 +17,7 @@ body {
     position: fixed;
     top: 0;
     left: 0;
-    padding: 18px 72px;
+    padding: 18px 100px;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -29,7 +29,6 @@ body {
 /* SHOW BG ON SCROLL OR OTHER PAGES */
 .navbar-bg {
     background: rgba(0, 0, 0, 0.85);
-   
     box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
 }
 
@@ -39,7 +38,7 @@ body {
 }
 
 .logo.shrink h2 {
-    font-size: 1.6rem;
+    font-size: 1.7rem;
 }
 
 .footer-logo {
@@ -103,15 +102,23 @@ body {
 .hamburger {
     display: none;
     cursor: pointer;
+    background: none;
+    border: none;
+    z-index: 1600;
+    /* ABOVE menu + overlay */
+    color: white;
 }
-
-.hamburger .bar {
+.hamburger svg {
+    width: 28px;
+    height: 28px;
+}
+/* .hamburger .bar {
     width: 25px;
     height: 3px;
     background: white;
     margin: 5px 0;
     transition: 0.3s ease;
-}
+} */
 
 /* MOBILE MENU */
 .mobile-menu {
@@ -211,7 +218,7 @@ body {
         font-size: 17px;
     }
 }
-
+/* 
 .hero {
     display: flex;
     align-items: center;
@@ -223,6 +230,24 @@ body {
     min-height: 100vh;
     padding: 120px 100px;
     overflow: hidden;
+} */
+
+.hero {
+    position: relative;
+    min-height: 100vh;
+    padding: 120px 100px;
+}
+
+.hero-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-fit: cover;
+    object-position: center top;
+    z-index: -1;
+   
 }
 
 .hero-content {
@@ -1822,11 +1847,15 @@ background-color: #f9f9f9;
 }
 
 /* Social Icons Placeholder */
+/* Social Links Container */
 .social-links {
     display: flex;
     gap: 15px;
+    flex-wrap: wrap;
+    /* Wrap on smaller screens */
 }
 
+/* Individual Icons */
 .social-links a {
     width: 35px;
     height: 35px;
@@ -1842,11 +1871,34 @@ background-color: #f9f9f9;
     transition: 0.3s;
 }
 
+/* Hover Effect */
 .social-links a:hover {
     background: #1bb36b;
+    /* Default hover color */
     transform: translateY(-3px);
 }
 
+/* Make WhatsApp icon green by default */
+
+
+.social-links a[aria-label="WhatsApp"]:hover {
+    background: #128C7E;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .social-links {
+        justify-content: flex-start;
+        /* Align left on mobile */
+    }
+}
+
+@media (max-width: 480px) {
+    .social-links a {
+        width: 30px;
+        height: 30px;
+    }
+}
 /* RESPONSIVE */
 @media (max-width: 992px) {
     .footer-container {
