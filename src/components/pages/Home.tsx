@@ -1,6 +1,10 @@
 // Home.tsx
 import React from "react";
-import AnimatedReviews from "../AnimatedReviews";
+import Gallary from "../Gallary";
+import { useEffect } from "react";
+
+
+
 import {
   Salad,
   Brain,
@@ -13,13 +17,33 @@ import {
 
 
 const Home: React.FC = () => {
+    useEffect(() => {
+    const observer = new IntersectionObserver(
+      entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("active");
+          }
+        });
+      },
+      { threshold: 0.2 }
+    );
+
+    const elements = document.querySelectorAll(".reveal");
+    elements.forEach(el => observer.observe(el));
+
+    return () => observer.disconnect();
+  }, [])
   return (
     <>
  <section className="hero">
+  <div className="hero-overlay"></div>
   <div className="hero-content">
+   
     <h1>
-      HELPING YOU LOSE WEIGHT <br /> THE HEALTHY, SUSTAINABLE WAY
-    </h1>
+    AMYRA: TRANSFORM YOUR BODY <br />
+    BOOST YOUR CONFIDENCE,  <br />LIVE YOUR BEST LIFE
+  </h1>
 
     <p>
       At Coach Amyra, we help busy men and women lose weight without starvation,
@@ -27,39 +51,71 @@ const Home: React.FC = () => {
     </p>
 
     <a href="/programs" className="hero-btn">
-  JOIN THE PROGRAM
+  JOIN THE PROGRAM &#10140;
 </a>
-  <img
-    src="/images/sportwoman.jpg"
-    loading="lazy"
-    alt="Woman exercising"
-    className="hero-bg"
-  />
-
-    <div className="rating">
-     
-      
-     <AnimatedReviews />
 
 
+
+
+  
+
+  </div>
+    <div className="hero-bg">
+        <img src="/images/hero2.png" alt="Hero image 2" />
+ <img src="/images/hero.png" alt="Hero image 1" />
+  <img src="/images/hero3.png" alt="Hero image 3" />
+
+ 
+</div>
+
+  {/* <div className="hero-images">
+    
+  </div> */}
+  
+</section>
+<section className="who-we-are animate-on-scroll">
+  <div className="who-we-are-wrapper">
+
+    <div className="who-we-are-quote reveal">
+      <blockquote className="quote-text">
+        Coach Amyra helps you build healthy habits and routines that last.
+        <span className="highlight">
+          You get consistent, supportive coaching every step of the way.
+        </span>
+      </blockquote>
+
+      <a href="/programs" className="program-cta">
+        Start your journey ➜
+      </a>
     </div>
+
+    <div className="who-we-are-content reveal">
+      <p>Led by Coach Amyra, we are a supportive team of coaches and wellness experts helping you lose weight without pressure.</p>
+      <p>We focus on real-life habits, mindset, and sustainable routines — not quick fixes.</p>
+      <p>Wherever you are in your journey, we’re here to keep you consistent and moving forward.</p>
+    </div>
+
   </div>
 
-  <div className="hero-images">
-    
+  <div className="image-grid">
+    <img className="reveal" src="/images/IMG-20251216-WA0072.jpg" alt="Coach Amyra client transformation" />
+    <img className="reveal" src="/images/IMG-20251216-WA0050.jpg" alt="Healthy lifestyle coaching" />
+    <img className="reveal" src="/images/IMG-20251216-WA0059.jpg" alt="Weight loss coaching success" />
   </div>
 </section>
+
 <section className="achievements-section">
   <div className="achievements-container">
  <div className="achievements-text">
-  <h2>Your Achievements with Coach Amyra</h2>
+<h2>Your Results with Coach Amyra</h2>
+
 <p className="coach-message">
-  Transform your life with <span className="highlight">practical</span>, <span className="highlight">sustainable</span> weight loss strategies guided by <span className="highlight">Coach Amyra</span>.
-  Coach Amyra helps busy men and women lose weight without starvation, extreme diets, or false promises.
+  Transform your life with <span className="highlight">practical</span> and <span className="highlight">sustainable</span> weight loss guided by <span className="highlight">Coach Amyra</span>.
+  Lose weight without starvation, extreme diets, or false promises.
 </p>
 
 <p className="coach-proof">
-  Enjoy your regular local meals while building discipline, mastering portion control, and making long-term lifestyle changes, with proven results, real client testimonials, and continuous support every step of the way.
+  Enjoy your local meals while building discipline, mastering portion control, and creating lasting lifestyle change — backed by real client results and ongoing support.
 </p>
 
 
@@ -72,30 +128,32 @@ const Home: React.FC = () => {
 
 <div className="achievements-right">
 <div className="achievements-image-section">
- <img src="/images/food.jpg" alt="Healthy local meals" className="food-image" /></div>
+   <img src="/public/images/coachA.png" alt="With Coach Amyra" />
+ {/* <img src="/images/food.png" alt="Healthy local meals" className="food-image" /> */}
+</div>
 
     <div className="achievements-grid">
-      
-      <div className="achievement-card">
-        <h3>Sustainable Weight Loss</h3>
-        <p>Lose weight without starving while building healthy habits.</p>
-      </div>
+  <div className="achievement-card">
+    <h3>Weight Loss</h3>
+    <p>Lose weight safely while building healthy habits.</p>
+  </div>
 
-      <div className="achievement-card">
-        <h3>Better Eating Habits</h3>
-        <p>Learn to enjoy foods you already know while staying in control.</p>
-      </div>
+  <div className="achievement-card">
+    <h3>Healthy Eating</h3>
+    <p>Enjoy food without losing control.</p>
+  </div>
 
-      <div className="achievement-card">
-        <h3>Confidence & Self-Discipline</h3>
-        <p>Improve mindset, motivation, and long-term self-discipline.</p>
-      </div>
+  <div className="achievement-card">
+    <h3>Confidence</h3>
+    <p>Boost mindset, motivation, and self-discipline.</p>
+  </div>
 
-      <div className="achievement-card">
-        <h3>Long-Term Results</h3>
-        <p>Maintain your results and enjoy a healthier lifestyle for life.</p>
-      </div>
-    </div>
+  <div className="achievement-card">
+    <h3>Long-Term Results</h3>
+    <p>Maintain your progress and live healthier for life.</p>
+  </div>
+</div>
+
   </div>
   </div>
   </div>
@@ -172,47 +230,7 @@ const Home: React.FC = () => {
   </div>
 </section>
 
-<section className="who-we-are">
-  <div className="who-we-are-wrapper">
 
-    <div className="who-we-are-quote">
-    
-   <p className="quote-text">
-  With Coach Amyra, coaching is centered on healthy habits, mindset, and routines you can sustain long-term.
-  <span className="highlight"><br />You’re supported with care and consistency throughout your journey.</span>
-</p>
-<a href="/programs" className="program-cta">
-  start now
-</a>
-
-      </div>
-
-    <div className="who-we-are-content">
-     
-      <p>
-        We are a team of experienced coaches, support staff, and wellness advocates led by Coach Amyra.
-        Our approach is calm, supportive, and encouraging — ensuring every client feels guided, not pressured.
-      </p>
-
-      <p>
-        We understand that weight loss is not just about food. It involves emotions, habits, mindset,
-        and lifestyle. That’s why we focus on building healthy routines that work in real life.
-      </p>
-
-      <p>
-        Whether you are just starting your journey or struggling to stay consistent,
-        we are here to support you every step of the way.
-      </p>
-    </div>
-
-  </div>
-  <div className="image-grid">
-  <img src="/images/IMG-20251216-WA0072.jpg" alt="Image 2" />
-  <img src="/images/IMG-20251216-WA0050.jpg" alt="Image 3" />
-  <img src="/images/IMG-20251216-WA0059.jpg" alt="Image 4" />
-</div>
-
-</section>
 
 
 <section className="what-we-do">
@@ -220,20 +238,24 @@ const Home: React.FC = () => {
 
   
   <div className="what-we-do-text">
-    <div>
- <h2>The Amyra Approach to Sustainable Weight Loss</h2>
-
+<div>
+  <h2>Real Results You Can See</h2>
 </div>
+
 <div>
   <p className="intro">
-    We offer <span className="highlight">guided online weight loss coaching</span> built to support your
-    <span className="highlight"> real lifestyle</span> with no starvation, no pressure, and no extreme rules.
+    <span className="highlight">Before-and-after transformations</span> from real people who trusted Coach Amyra
+    with their weight-loss journey.
+    No filters. No fake promises. Just visible, undeniable change.
   </p>
 
   <p className="closing">
-    Our programs focus on <span className="highlight">sustainable fat loss</span> and
-    <span className="highlight"> long-term habit building</span>, helping you achieve results you can
-    maintain for life.
+    Every image in this section shows
+    <span className="highlight"> real fat loss</span>,
+    <span className="highlight"> improved body shape</span>, and
+    <span className="highlight"> growing confidence</span>.
+    These results come from following our programs consistently —
+    proof that when you do the work, the results follow.
   </p>
 
   <a href="/programs" className="primary-btn">View Our Programs</a>
@@ -242,96 +264,18 @@ const Home: React.FC = () => {
 
   </div>
  <div className="what-we-do-images">
+  
 
-  {/* meals 1 → had 1, now completed */}
-  <div className="meals">
-    <div className="meal-item">
-      <img
-        src="/images/different-types-porridge-with-vegetables-plate-with-rice-bowls-table.jpg"
-        alt="Different types of porridge with vegetables and rice bowls on a table"
-        loading="eager"
-      />
-      <h3>Real Food Variety</h3>
-    </div>
+ 
 
-    <div className="meal-item">
-      <img
-        src="/images/man-eating-big-hamburger.jpg"
-        alt="Man eating a big hamburger"
-        loading="eager"
-      />
-      <h3>Flexible Eating</h3>
-    </div>
-  </div>
-
-  {/* meals 2 → already correct */}
-  <div className="meals">
-    <div className="meal-item">
-      <img
-        src="/images/meal-planning-clipboard-food-arrangement.jpg"
-        alt="Meal planning with healthy food arrangement"
-        loading="eager"
-      />
-      <h3>Personalized Meal Planning</h3>
-    </div>
-
-    <div className="meal-item">
-      <img
-        src="/images/healthy-meal-food-arrangement.jpg"
-        alt="Healthy meal food arrangement"
-        loading="eager"
-      />
-      <h3>Balanced & Nutritious Meals</h3>
-    </div>
-  </div>
-
-  {/* meals 3 → kept 2, removed extras */}
-  <div className="meals">
-    <div className="meal-item">
-      <img
-        src="/images/side-view-woman-doing-sport-with-stats.jpg"
-        alt="Side view of woman exercising with fitness stats"
-        loading="eager"
-      />
-      <h3>Progress Tracking</h3>
-    </div>
-
-    <div className="meal-item">
-      <img
-        src="/images/couple-home-spending-time-together.jpg"
-        alt="Couple spending time together at home"
-        loading="eager"
-      />
-      <h3>Lifestyle Support</h3>
-    </div>
-  </div>
-
-  {/* meals 4 → had 1, now completed */}
-  <div className="meals">
-    <div className="meal-item">
-      <img
-        src="/images/young-adult-enjoying-yoga-nature.jpg"
-        alt="Young adult enjoying yoga in nature"
-        loading="eager"
-      />
-      <h3>Mind–Body Wellness</h3>
-    </div>
-
-    <div className="meal-item">
-      <img
-        src="/images/medium-shot-black-woman-relaxing-home (2).jpg"
-        alt="Black woman relaxing at home"
-        loading="eager"
-      />
-      <h3>Accountability</h3>
-    </div>
-  </div>
-
+ <Gallary /> 
 </div>
 
 
 
-    
+
+
+   
 </section>
 
 

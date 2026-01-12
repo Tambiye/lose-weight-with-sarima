@@ -69,7 +69,7 @@ function Navbar() {
         </ul>
 
         <Link to="/booking" className="booking-btn">
-          Booking
+          Book Now
         </Link>
 
         <div className={`mobile-menu ${isOpen ? "active" : ""}`}>

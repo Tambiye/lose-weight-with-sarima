@@ -1,4 +1,5 @@
-
+import React from 'react';
+import { Link } from 'react-router-dom';
 
 const programData = [
   {
@@ -36,7 +37,7 @@ const programData = [
     desc: "Strength-focused training tailored for men.",
     vip: false,
   },
-   {
+  {
     id: 7,
     title: "3 Months Group Program",
     price: "₦20,000",
@@ -50,7 +51,6 @@ const programData = [
     desc: "One-on-one personalized coaching and accountability.",
     vip: true,
   },
- 
   {
     id: 8,
     title: "3 Months Private VIP",
@@ -72,28 +72,68 @@ const Programs = () => {
           </p>
         </header>
 
-     
-
         <div className="programs-grid">
           {programData.map((item) => (
             <div
               key={item.id}
-              className={`program-card ${
-                item.vip ? "vip-highlight" : ""
-              }`}
+              className={`program-card ${item.vip ? "vip-highlight" : ""}`}
             >
-              {item.vip && <span className="premium-tag"></span>}
+              {item.vip && <span className="premium-tag">VIP</span>}
               <h4>{item.title}</h4>
               <p className="price">{item.price}</p>
               <p className="description">{item.desc}</p>
-              {/* <button
-                className="join-btn"
-                aria-label={`Join ${item.title}`}
-              >
-                {item.vip ? "Apply for VIP" : "Get Started"}
-              </button> */}
+
+              {/* Added the features list here */}
+              <div className="program-card-body">
+                <ul>
+                  {/* Base for ALL plans */}
+                  <li>✔ Live guided workout sessions</li>
+                  <li>✔ Structured fat-burning workouts</li>
+                  <li>✔ Nutrition & healthy eating guidance</li>
+                  <li>✔ Habit & mindset coaching</li>
+                  <li>✔ Weekly progress tracking</li>
+                  <li>✔ Support group & accountability</li>
+
+                  {/* Extra for medium & long programs */}
+                  {(item.id === 2 || item.id === 3 || item.id === 4 || item.id === 5 || item.id === 7) && (
+                    <>
+                      <li>✔ Goal-based training plan</li>
+                      <li>✔ Body-toning & shaping focus</li>
+                      <li>✔ Weekly coaching check-ins</li>
+                    </>
+                  )}
+
+                  {/* Extra for 3-month group */}
+                  {item.id === 7 && (
+                    <>
+                      <li>✔ Long-term transformation plan</li>
+                      <li>✔ Monthly progress reviews</li>
+                      <li>✔ Fat-loss & maintenance guidance</li>
+                    </>
+                  )}
+
+                  {/* VIP Plans */}
+                  {item.vip && (
+                    <>
+                      <li>✔ 1-on-1 private coaching</li>
+                      <li>✔ Personalised workout plan</li>
+                      <li>✔ Custom fat-loss & meal strategy</li>
+                      <li>✔ Weekly body & progress reviews</li>
+                      <li>✔ Daily accountability & follow-ups</li>
+                      <li>✔ Priority WhatsApp support</li>
+                      <li>✔ Faster, guided transformation</li>
+                    </>
+                  )}
+                </ul>
+              </div>
+<Link
+  to="/booking"  // <-- updated route
+  className="join-btn"
+  aria-label={`Join ${item.title}`}
+>
+  {item.vip ? "Apply for VIP" : "Get Started"}
+</Link>
             </div>
-            
           ))}
         </div>
       </div>
