@@ -13,6 +13,7 @@ import {
   Wallet,
   Utensils
 } from "lucide-react";
+import { UserCheck, Stethoscope } from "lucide-react";
 
 
 
@@ -36,66 +37,73 @@ const Home: React.FC = () => {
   }, [])
   return (
     <>
- <section className="hero">
+<section className="hero">
   <div className="hero-overlay"></div>
+
   <div className="hero-content">
-   
-    <h1>
-    AMYRA: TRANSFORM YOUR BODY <br />
-    BOOST YOUR CONFIDENCE,  <br />LIVE YOUR BEST LIFE
-  </h1>
+<h1>
+  <span>Transform</span> Your Body.<br />
+  Build Confidence.<br />
+  Live Stronger <span className="muted">with Amyra</span>
+</h1>
+
+
 
     <p>
-      At Coach Amyra, we help busy men and women lose weight without starvation,
-      extreme dieting, or unrealistic promises.
+      A sustainable weight‑loss program for busy men and women with
+      no starvation, no extreme dieting, no false promises.
     </p>
-
-    <a href="/programs" className="hero-btn">
-  JOIN THE PROGRAM &#10140;
-</a>
-
-
-
-
-  
-
-  </div>
-    <div className="hero-bg">
-        <img src="/images/hero2.png" alt="Hero image 2" />
- <img src="/images/hero.png" alt="Hero image 1" />
-  <img src="/images/hero3.png" alt="Hero image 3" />
-
- 
+<div className="hero-trust">
+  <span>✔ Personal transformation</span>
+  <span>✔ Real people, real results</span>
+  <span>✔ Expert‑guided coaching</span>
+  <span>✔ Built for busy lifestyles</span>
 </div>
 
-  {/* <div className="hero-images">
-    
-  </div> */}
-  
+
+
+    <div className="hero-cta">
+      <a href="/programs" className="hero-btn primary">
+        Start Your Transformation →
+      </a>
+      <a href="/contact" className="hero-btn secondary">
+        Talk to Coach Amyra →
+      </a>
+    </div>
+  </div>
+<div className="hero-bg">
+  <img 
+    className="main" 
+    src="/images/low-angle-young-woman-gym.jpg" 
+    alt="Young woman in gym" 
+  />
+</div>
 </section>
+
 <section className="who-we-are animate-on-scroll">
   <div className="who-we-are-wrapper">
 
     <div className="who-we-are-quote reveal">
       <blockquote className="quote-text">
         Coach Amyra helps you build healthy habits and routines that last.
-        <span className="highlight">
+        <br /><span className="highlight">
           You get consistent, supportive coaching every step of the way.
         </span>
       </blockquote>
 
-      <a href="/programs" className="program-cta">
-        Start your journey ➜
-      </a>
     </div>
 
     <div className="who-we-are-content reveal">
-      <p>Led by Coach Amyra, we are a supportive team of coaches and wellness experts helping you lose weight without pressure.</p>
-      <p>We focus on real-life habits, mindset, and sustainable routines — not quick fixes.</p>
-      <p>Wherever you are in your journey, we’re here to keep you consistent and moving forward.</p>
+      <p>Led by Coach Amyra, we are a supportive team of coaches and wellness experts helping you lose weight without pressure.
+        We focus on real-life habits, mindset, and sustainable routines — not quick fixes.
+      Wherever you are in your journey, we’re here to keep you consistent and moving forward.</p>
     </div>
 
   </div>
+  
+      <a href="/programs" className="program-cta">
+        Start your journey ➜
+      </a>
 
   <div className="image-grid">
     <img className="reveal" src="/images/IMG-20251216-WA0072.jpg" alt="Coach Amyra client transformation" />
@@ -107,68 +115,78 @@ const Home: React.FC = () => {
 <section className="achievements-section">
   <div className="achievements-container">
  <div className="achievements-text">
-<h2>Your Results with Coach Amyra</h2>
+<h2>Real Transformations with Coach Amyra</h2>
 
 <p className="coach-message">
-  Transform your life with <span className="highlight">practical</span> and <span className="highlight">sustainable</span> weight loss guided by <span className="highlight">Coach Amyra</span>.
-  Lose weight without starvation, extreme diets, or false promises.
+  Step into a healthier, more confident you with <span className="highlight3">practical</span> and <span className="highlight3">sustainable</span>
+   weight loss guided by <span className="highlight3">Coach Amyra</span>.
+  Lose weight without starvation or extreme dieting and achieve smart, lasting results that fit your lifestyle.
 </p>
 
 <p className="coach-proof">
-  Enjoy your local meals while building discipline, mastering portion control, and creating lasting lifestyle change — backed by real client results and ongoing support.
+  Enjoy your favourite local meals while learning discipline, mastering portion control, and building habits that truly stick.
+  This is a proven system backed by real client transformations, personal accountability, and continuous support.
 </p>
 
+<a href="/programs" className="achievement-btn">Explore Programs</a>
 
 
 
- <a href="/programs" className="achievement-btn"> SEE MORE</a>
+ </div>
+  </div>
+ <div className="achievements-container2">
+<div className="achievements-image-section">
+  <div className="coach-ceo">
+    <img src="/images/ceo-bg.png" alt="ceo background" />
+  </div>
 
-
+  <div className="center-image">
+    <img src="/images/coachA.png" alt="With Coach Amyra" />
+  </div>
+</div>
 
 
 <div className="achievements-right">
-<div className="achievements-image-section">
-   <img src="/public/images/coachA.png" alt="With Coach Amyra" />
- {/* <img src="/images/food.png" alt="Healthy local meals" className="food-image" /> */}
+
+
+
+<div className="achievement-card">
+  <h3>Healthy Weight Loss</h3>
+  <p>Lose weight safely while building strong habits that support your long-term health and daily well-being.</p>
 </div>
 
-    <div className="achievements-grid">
-  <div className="achievement-card">
-    <h3>Weight Loss</h3>
-    <p>Lose weight safely while building healthy habits.</p>
-  </div>
-
-  <div className="achievement-card">
-    <h3>Healthy Eating</h3>
-    <p>Enjoy food without losing control.</p>
-  </div>
-
-  <div className="achievement-card">
-    <h3>Confidence</h3>
-    <p>Boost mindset, motivation, and self-discipline.</p>
-  </div>
-
-  <div className="achievement-card">
-    <h3>Long-Term Results</h3>
-    <p>Maintain your progress and live healthier for life.</p>
-  </div>
+<div className="achievement-card">
+  <h3>Smart Food Choices</h3>
+  <p>Enjoy your favorite foods without guilt or cravings while taking full control of your eating habits.</p>
 </div>
 
-  </div>
+<div className="achievement-card">
+  <h3>More Confidence</h3>
+  <p>Build self-belief, strengthen your mindset, and stay motivated to overcome everyday challenges.</p>
+</div>
+
+<div className="achievement-card">
+  <h3>Lasting Life Results</h3>
+  <p>Maintain your progress and continue living a healthier, more vibrant life long after the program.</p>
+</div>
+
+
+
+
   </div>
   </div>
 </section>
 <section className="why-choose">
   <div className="why-choose-wrapper">
 
-   <div className="why-choose-us-text">
+<div className="why-choose-us-text">
   <h2>What Sets Coach Amyra Apart</h2>
   <p className="why-subtext">
-    Our coaching is built on
+    Our coaching focuses on
     <span className="highlight2"> sustainable weight loss</span>,
-    <span className="highlight2"> discipline</span>, and
-    <span className="highlight2"> real-life results</span>
-    without pressure, starvation, or unrealistic expectations.
+    <span className="highlight2"> daily discipline</span>, and
+    <span className="highlight2"> results you can actually maintain</span>,
+    so you can succeed without pressure, starvation, or unrealistic rules.
   </p>
 </div>
 
@@ -183,6 +201,14 @@ const Home: React.FC = () => {
 </p>
 
       </div>
+      <div className="why-card">
+  <Stethoscope className="why-icon" />
+  <h4>Health Comes First</h4>
+  <p>
+    Improve energy, digestion, and overall wellness while working toward your ideal weight.
+  </p>
+</div>
+
 
       <div className="why-card">
         <Utensils className="why-icon" />
@@ -224,6 +250,14 @@ const Home: React.FC = () => {
 </p>
 
       </div>
+      <div className="why-card">
+  <UserCheck className="why-icon" />
+  <h4>Personalized to You</h4>
+  <p>
+    Your plan is tailored to your body, lifestyle, and goals, not a one-size-fits-all routine.
+  </p>
+</div>
+
 
     </div>
 

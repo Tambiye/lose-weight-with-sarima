@@ -27,7 +27,7 @@ function Navbar() {
       setShrinkLogo(window.scrollY > 100);
     };
 
-    handleScroll(); // initialize on mount
+    handleScroll();
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, [isHome]);
@@ -35,6 +35,14 @@ function Navbar() {
   useEffect(() => {
     document.body.style.overflow = isOpen ? "hidden" : "auto";
   }, [isOpen]);
+
+  useEffect(() => {
+  setIsOpen(false); 
+  setShowBg(!isHome);
+  setShrinkLogo(!isHome); 
+  window.scrollTo(0, 0);
+}, [location.pathname, isHome]);
+
 
   return (
     <>
@@ -45,14 +53,7 @@ function Navbar() {
           </h2>
         </div>
 
-        {/* <div
-          className={`hamburger ${isOpen ? "active" : ""}`}
-          onClick={toggleMenu}
-        >
-          <div className="bar"></div>
-          <div className="bar"></div>
-          <div className="bar"></div>
-        </div> */}
+      
 <button
   className="hamburger"
   onClick={toggleMenu}
@@ -74,16 +75,10 @@ function Navbar() {
 
         <div className={`mobile-menu ${isOpen ? "active" : ""}`}>
           <Link to="/" onClick={closeMenu}>Home</Link>
-          <Link to="/about" onClick={closeMenu}>Testimonials</Link>
-          <Link to="/gallery" onClick={closeMenu}>Programs</Link>
+          <Link to="/testimonials" onClick={closeMenu}>About Us</Link>
+          <Link to="/programs" onClick={closeMenu}>Programs</Link>
           <Link to="/contact" onClick={closeMenu}>Contact Us</Link>
-          <Link
-            to="/booking"
-            className="booking-btn mobile"
-            onClick={closeMenu}
-          >
-            Booking
-          </Link>
+          <Link to="/booking" onClick={closeMenu}>Book Us </Link>
         </div>
       </nav>
 
