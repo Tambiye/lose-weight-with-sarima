@@ -36,13 +36,17 @@ function Navbar() {
     document.body.style.overflow = isOpen ? "hidden" : "auto";
   }, [isOpen]);
 
-  useEffect(() => {
-  setIsOpen(false); 
-  setShowBg(!isHome);
-  setShrinkLogo(!isHome); 
-  window.scrollTo(0, 0);
-}, [location.pathname, isHome]);
+ 
 
+useEffect(() => {
+  setIsOpen(false); // close menu on route change
+  window.scrollTo(0, 0);
+}, [location.pathname]);
+
+useEffect(() => {
+  setShowBg(!isHome);
+  setShrinkLogo(!isHome);
+}, [isHome]);
 
   return (
     <>
@@ -72,20 +76,21 @@ function Navbar() {
         <Link to="/booking" className="booking-btn">
           Book Now
         </Link>
-
-        <div className={`mobile-menu ${isOpen ? "active" : ""}`}>
-          <Link to="/" onClick={closeMenu}>Home</Link>
-          <Link to="/testimonials" onClick={closeMenu}>About Us</Link>
-          <Link to="/programs" onClick={closeMenu}>Programs</Link>
-          <Link to="/contact" onClick={closeMenu}>Contact Us</Link>
-          <Link to="/booking" onClick={closeMenu}>Book Us </Link>
-        </div>
+<div
+  className={`mobile-overlay ${isOpen ? "active" : ""}`}
+  onClick={closeMenu}
+/>
+      <div className={`mobile-menu ${isOpen ? "active" : ""}`}>
+        
+  <Link to="/" onClick={closeMenu} style={{ '--i': 0 } as React.CSSProperties}>Home</Link>
+  <Link to="/testimonials" onClick={closeMenu} style={{ '--i': 1 } as React.CSSProperties}>About Us</Link>
+  <Link to="/programs" onClick={closeMenu} style={{ '--i': 2 } as React.CSSProperties}>Programs</Link>
+  <Link to="/contact" onClick={closeMenu} style={{ '--i': 3 } as React.CSSProperties}>Contact Us</Link>
+  <Link to="/booking" onClick={closeMenu} style={{ '--i': 4 } as React.CSSProperties}>Book Us</Link>
+</div>
       </nav>
 
-      <div
-        className={`mobile-overlay ${isOpen ? "active" : ""}`}
-        onClick={closeMenu}
-      />
+     {/* <div className={`mobile-overlay ${isOpen ? "active" : ""}`} /> */}
     </>
   );
 }
