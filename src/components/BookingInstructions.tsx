@@ -35,7 +35,7 @@ const BookingInstructions = () => {
     <section className="booking-section">
       <div className="booking-container">
         <header className="booking-header">
-          <h2 className="booking-title">How to <span className="highlight">Book Your Program</span></h2>
+          <h2 className="booking-title">How to Book Your Program</h2>
           <p className="booking-subtitle">
             Follow these four simple steps to secure your spot and start your journey today.
           </p>

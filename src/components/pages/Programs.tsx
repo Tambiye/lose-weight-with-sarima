@@ -85,46 +85,31 @@ const Programs = () => {
 
               {/* Added the features list here */}
               <div className="program-card-body">
-                <ul>
-                  {/* Base for ALL plans */}
-                  <li>✔ Live guided workout sessions</li>
-                  <li>✔ Structured fat-burning workouts</li>
-                  <li>✔ Nutrition & healthy eating guidance</li>
-                  <li>✔ Habit & mindset coaching</li>
-                  <li>✔ Weekly progress tracking</li>
-                  <li>✔ Support group & accountability</li>
+          <ul>
+  {/* Base for ALL plans */}
+  <li>Live workout sessions</li>
+  <li>Fat-burning training</li>
+  <li> Nutrition guidance</li>
+  <li>Progress tracking</li>
 
-                  {/* Extra for medium & long programs */}
-                  {(item.id === 2 || item.id === 3 || item.id === 4 || item.id === 5 || item.id === 7) && (
-                    <>
-                      <li>✔ Goal-based training plan</li>
-                      <li>✔ Body-toning & shaping focus</li>
-                      <li>✔ Weekly coaching check-ins</li>
-                    </>
-                  )}
+  {/* Extra for medium & long programs */}
+  {(item.id === 2 || item.id === 3 || item.id === 4 || item.id === 5 || item.id === 7) && (
+    <li> Goal-focused results</li>
+  )}
 
-                  {/* Extra for 3-month group */}
-                  {item.id === 7 && (
-                    <>
-                      <li>✔ Long-term transformation plan</li>
-                      <li>✔ Monthly progress reviews</li>
-                      <li>✔ Fat-loss & maintenance guidance</li>
-                    </>
-                  )}
+  {/* Extra for 3-month group */}
+  {item.id === 7 && <li>Long-term transformation</li>}
 
-                  {/* VIP Plans */}
-                  {item.vip && (
-                    <>
-                      <li>✔ 1-on-1 private coaching</li>
-                      <li>✔ Personalised workout plan</li>
-                      <li>✔ Custom fat-loss & meal strategy</li>
-                      <li>✔ Weekly body & progress reviews</li>
-                      <li>✔ Daily accountability & follow-ups</li>
-                      <li>✔ Priority WhatsApp support</li>
-                      <li>✔ Faster, guided transformation</li>
-                    </>
-                  )}
-                </ul>
+  {/* VIP Plans */}
+  {item.vip && (
+    <>
+      <li>1-on-1 coaching</li>
+      <li>Custom workout & meals</li>
+      <li> Priority support</li>
+    </>
+  )}
+</ul>
+
               </div>
 <Link
   to="/booking"  // <-- updated route
