@@ -78,7 +78,7 @@ const Programs = () => {
               key={item.id}
               className={`program-card ${item.vip ? "vip-highlight" : ""}`}
             >
-              {item.vip && <span className="premium-tag">VIP</span>}
+              {item.vip }
               <h4>{item.title}</h4>
               <p className="price">{item.price}</p>
               <p className="description">{item.desc}</p>

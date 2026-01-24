@@ -33,35 +33,43 @@ export default function Testimonials() {
 
     <div className="story-grid">
       
-      <div className="story-item">
-        <h3>Our Journey</h3>
-        <p>
-          Coach Amyra started as a personal weight loss journey and has grown into a trusted weight loss and wellness brand with over 20 dedicated staff members working together to support clients globally.
-        </p>
-      </div>
+     <div className="story-item">
+  <h3>Our Journey</h3>
+  <p>
+    Coach Amyra began with a personal weight loss journey and grew it into a trusted wellness brand with a dedicated team supporting clients worldwide.
+  </p>
+  <p className="story-conclusion">
+    Our success is built on real stories, real results, and genuine care for every client.
+  </p>
+</div>
 
-      <div className="divider"></div>
+<div className="divider"></div>
 
-      <div className="story-item">
-        <h3>Our Mission</h3>
-        <p>
-          We are an online-based coaching brand committed to helping people lose weight safely while still enjoying their meals. Over the years, we have helped countless individuals achieve visible results through proper guidance, accountability, and mindset transformation.
-        </p>
-      </div>
+<div className="story-item">
+  <h3>Our Mission</h3>
+  <p>
+    We help people lose weight safely while enjoying their meals, providing guidance, accountability, and mindset support to achieve lasting results.
+  </p>
+  <p className="story-conclusion">
+    Every step we take is focused on transforming lives with honesty, consistency, and encouragement.
+  </p>
+</div>
 
-      <div className="divider"></div>
+<div className="divider"></div>
 
-      <div className="story-item">
-        <h3>Our Values</h3>
-        <p>
-          Real results, real care, and real transformation. Everything we do is built on honesty, discipline, consistency, and genuine support for every client’s journey.
-        </p>
-      </div>
+<div className="story-item">
+  <h3>Our Values</h3>
+  <p>
+    Real results, real care, and genuine support define us. We uphold honesty, discipline, consistency, and dedication in everything we do.
+  </p>
+  <p className="story-conclusion">
+    Our values ensure every client experiences transformation and lasting health improvements.
+  </p>
+</div>
+
     </div>
 
-    <p className="story-conclusion">
-      Our success is built on real stories, real results, and genuine care for every client we work with.
-    </p>
+    
   </div>
 </section>
 

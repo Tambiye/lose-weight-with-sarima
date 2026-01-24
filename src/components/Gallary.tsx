@@ -1,6 +1,5 @@
 import { useState } from "react";
 
-
 const images = [
   "/images/g1.png",
   "/images/g2.png",
@@ -16,8 +15,13 @@ const images = [
   "/images/g12.png",
 ];
 
-export default function Gallary() {
+export default function Gallery() {
   const [selected, setSelected] = useState<string | null>(null);
+
+  const handleClick = (img: string) => {
+    if (window.innerWidth <= 768) return; // prevent modal on mobile
+    setSelected(img);
+  };
 
   return (
     <>
@@ -27,7 +31,7 @@ export default function Gallary() {
             key={i}
             src={img}
             alt={`Transformation ${i + 1}`}
-            onClick={() => setSelected(img)}
+            onClick={() => handleClick(img)}
             loading="lazy"
           />
         ))}

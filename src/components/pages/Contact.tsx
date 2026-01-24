@@ -4,7 +4,7 @@ export default function Contact() {
       <div className="contact-info">
         <h2>CONTACT US</h2>
         <p>
-          We would love to hear from you. Reach out today and take the  first  <span className="highlight">step toward a healthier you.</span>
+          We would love to hear from you. Reach out today and take the  first  <span className="highlight3">step toward a healthier you.</span>
         </p>
 
        
