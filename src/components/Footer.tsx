@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Instagram, Facebook, MessageCircle } from "lucide-react";
+import { Instagram, Facebook } from "lucide-react";
 const Footer = () => {
   return (
     <footer className="main-footer">
@@ -20,7 +20,13 @@ const Footer = () => {
               <Facebook className="social-icon" />
             </a>
    <a href="https://wa.me/2347036996389" aria-label="WhatsApp">
-  <MessageCircle className="social-icon whatsapp-icon" />
+   <img
+          src="/images/WhatsappIcon.svg.png"
+          alt="WhatsApp"
+          width={24}
+          height={24}
+       className="whatsapp-icon"
+        />
 </a>
 
           </div>
