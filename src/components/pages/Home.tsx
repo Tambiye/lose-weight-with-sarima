@@ -72,11 +72,12 @@ const Home: React.FC = () => {
     </div>
   </div>
 <div className="hero-bg">
-  <img 
-    className="main" 
-    src="/images/low-angle-young-woman-gym.jpg" 
-    alt="Young woman in gym" 
-  />
+ <img 
+  className="main" 
+  src="/images/herocoach.jpeg" 
+  alt="Hero coach" 
+/>
+
 </div>
 </section>
 
