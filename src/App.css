@@ -44,42 +44,80 @@ body {
     box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
 }
 
-/* LOGO */
+/* LOGO WRAPPER (Link or div) */
 .logo {
-    transition: all 0.3s ease;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none !important;
+    transition: all 0.35s ease;
     flex-shrink: 0;
     z-index: 1600;
 }
 
+/* TEXT */
 .logo h2 {
-    transition: font-size 0.3s ease, letter-spacing 0.3s ease;
     margin: 0;
-    font-size: clamp(1.4rem, 3vw, 1.8rem);
-}
-
-.logo.shrink h2 {
-    font-size: clamp(1.3rem, 2.8vw, 1.6rem);
+    font-size: clamp(1.4rem, 3vw, 1.9rem);
+    font-weight: 700;
     letter-spacing: 0.5px;
+    color: #e5e7eb;
+    text-decoration: none !important;
+    transition:
+        transform 0.35s ease,
+        letter-spacing 0.35s ease,
+        text-shadow 0.35s ease;
 }
+
+/* REMOVE LINK STATES COMPLETELY */
+.logo,
+.logo:visited,
+.logo:hover,
+.logo:active {
+    text-decoration: none !important;
+    color: inherit;
+}
+
+/* HOVER — POP & GLOW */
 .logo:hover h2 {
-    transform: translateY(-2px) scale(1.03);
-    letter-spacing: 1.5px;
+    transform: translateY(-3px) scale(1.05);
+    letter-spacing: 2px;
     text-shadow:
-        0 0 10px rgba(56, 189, 248, 0.6),
-        0 0 25px rgba(56, 189, 248, 0.4);
+        0 0 12px rgba(56, 189, 248, 0.8),
+        0 0 30px rgba(56, 189, 248, 0.45);
 }
 
+/* ACTIVE — PRESS FEEDBACK */
 .logo:active h2 {
-    transform: scale(0.95) translateY(1px);
+    transform: scale(0.96);
     text-shadow:
-        0 0 6px rgba(56, 189, 248, 0.4);
+        0 0 8px rgba(56, 189, 248, 0.4);
 }
 
+/* SHRINK STATE */
+.logo.shrink h2 {
+    font-size: clamp(1.25rem, 2.7vw, 1.6rem);
+    letter-spacing: 0.8px;
+}
 
+/* ACCENT BAR UNDER LOGO (NOT AN UNDERLINE) */
+.logo::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 0%;
+    height: 3px;
+    background: linear-gradient(90deg, #38bdf8, #0ea5e9);
+    border-radius: 2px;
+    transition: width 0.4s ease;
+}
+
+/* SWEEP GLOW EFFECT */
 .logo::after {
     content: "";
     position: absolute;
-    inset: -8px;
+    inset: -10px;
     background: linear-gradient(120deg,
             transparent 30%,
             rgba(56, 189, 248, 0.25),
@@ -90,14 +128,14 @@ body {
     pointer-events: none;
 }
 
+/* ACTIVATE ACCENTS */
+.logo:hover::before {
+    width: 100%;
+}
+
 .logo:hover::after {
     opacity: 1;
     transform: translateX(60%);
-}
-
-.logo.shrink h2 {
-    font-size: clamp(1.3rem, 2.8vw, 1.6rem);
-    letter-spacing: 0.5px;
 }
 /* DESKTOP LINKS */
 .nav-links {
@@ -3069,16 +3107,31 @@ background: linear-gradient(180deg, #020617 0%, #0f172a 100%);
     font-family: "clash display", sans-serif;
 }
 
+/* FOOTER LOGO */
 .footer-logo {
-    color: white;
-    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.6);
-    font-size: 2rem;
-    margin: 0;
-    line-height: 1;
+    font-size: 1.75rem;
+    font-weight: 900;
+    letter-spacing: -0.5px;
+    color: #ffffff;
+    margin: 0 0 22px;
+    line-height: 1.1;
+    position: relative;
+    text-decoration: none;
+    text-shadow:
+        0 2px 10px rgba(0, 0, 0, 0.65),
+        0 0 18px rgba(56, 189, 248, 0.35);
+    transition:
+        transform 0.35s ease,
+        letter-spacing 0.35s ease,
+        text-shadow 0.35s ease;
 }
 
 .footer-logo .highlight {
-    color: #00d9ff;
+    color: #38bdf8;
+    position: relative;
+    text-shadow:
+        0 0 12px rgba(56, 189, 248, 0.7),
+        0 0 28px rgba(56, 189, 248, 0.4);
 }
 .footer-container {
     max-width: 1500px;
@@ -3098,34 +3151,26 @@ background: linear-gradient(180deg, #020617 0%, #0f172a 100%);
 }
 
 /* Subtle line under headings */
-.footer-column h3::after {
-    content: '';
+.footer-logo::after {
+    content: "";
     position: absolute;
     left: 0;
     bottom: -8px;
-    width: 30px;
-    height: 2px;
-background-color: #00d9ff;
+    width: 42px;
+    height: 3px;
+    border-radius: 2px;
+
 }
 
-.footer-logo {
-    font-size: 1.5rem;
-    font-weight: 800;
-    margin-bottom: 20px;
-    letter-spacing: -1px;
-    color: #fff;
-}
 
-.footer-logo .highlight {
-    color: #00d9ff;}
 
 .footer-bio {
     color: #94a3b8;
-    line-height: 1.7;
+    line-height: 1.65;
     font-size: 0.95rem;
-    margin-bottom: 25px;
+    max-width: 340px;
+    margin-bottom: 20px;
 }
-
 /* Links Styling */
 .footer-column ul {
     list-style: none;
@@ -3232,12 +3277,13 @@ background-color: #00d9ff;
     transform: translateY(-3px);
 }
 
-/* Make WhatsApp icon green by default */
+
 
 
 .social-links a[aria-label="WhatsApp"]:hover {
     background: #128C7E;
 }
+
 
 /* Responsive Adjustments */
 @media (max-width: 768px) {
@@ -3866,6 +3912,25 @@ background: #0a0f1e;
     }
 }
 
+.close {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    color: #fff;
+    font-size: 40px;
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 10000;
+    background: rgba(0, 0, 0, 0.5);
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
 .close:hover {
     transform: rotate(90deg) scale(1.1);
     opacity: 0.8;
@@ -3891,4 +3956,80 @@ background: #0a0f1e;
     to {
         opacity: 1;
     }
+}
+/* For images */
+.hero-bg img,
+.results-grid img {
+    background: linear-gradient(90deg, #1e293b 0%, #334155 50%, #1e293b 100%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -200% 0;
+    }
+
+    100% {
+        background-position: 200% 0;
+    }
+}/* For images */
+.hero-bg img,
+.results-grid img {
+    background: linear-gradient(90deg, #1e293b 0%, #334155 50%, #1e293b 100%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+}
+
+@font-face {
+    font-family: 'Clash Display';
+    src: url('/fonts/ClashDisplay_Complete/Fonts/OTF/ClashDisplay-Extralight.otf') format('opentype'),
+        url('/fonts/ClashDisplay_Complete/Fonts/WOFF/ClashDisplay-Extralight.woff') format('woff');
+    font-weight: 200;
+    font-style: normal;
+    font-display: swap;
+
+}
+
+/* Add contain for better rendering */
+.achievement-card,
+.program-card,
+.why-card {
+    contain: layout style paint;
+}
+
+/* Lazy load animations */
+.achievement-card {
+    animation: none;
+}
+
+.achievement-card.visible {
+    animation: fadeUp 0.6s ease forwards;
+}
+/* Add focus states for keyboard navigation */
+.nav-links li a:focus-visible,
+.booking-btn:focus-visible,
+.primary-btn:focus-visible {
+    outline: 3px solid #00d9ff;
+    outline-offset: 4px;
+}
+
+/* Add skip to main content link */
+.skip-to-main {
+    position: absolute;
+    top: -40px;
+    left: 0;
+    background: #00d9ff;
+    color: #0a0f1e;
+    padding: 8px 16px;
+    z-index: 100000;
+}
+
+.skip-to-main:focus {
+    top: 0;
 }

@@ -51,8 +51,8 @@ useEffect(() => {
   return (
     <>
       <nav className={`navbar ${showBg ? "navbar-bg" : ""}`}>
-       <Link to="/" className={`logo ${shrinkLogo ? "shrink" : ""}`} onClick={closeMenu}>
-  <h2 className="footer-logo">
+   <Link to="/" className={`logo ${shrinkLogo ? "shrink" : ""}`} onClick={closeMenu}>
+  <h2>
     AMY<span className="highlight">RA</span>
   </h2>
 </Link>
