@@ -62,12 +62,12 @@ const Footer = () => {
           <h3>Get In Touch</h3>
           <p>Questions? We're here to help.</p>
           <a href="https://wa.me/2347036996389" className="footer-contact-link">
-             +234 703 699 6389
+            Chat with us 
           </a>
-          <p className="footer-email">support@uzosarahfit.com</p>
+          {/* <p className="footer-email">support@uzosarahfit.com</p>
           <div className="payment-support">
             <span className="payment-tag">🇳🇬 First Bank Supported</span>
-          </div>
+          </div> */}
         </div>
       </div>
 

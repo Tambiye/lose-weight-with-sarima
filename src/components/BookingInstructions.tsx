@@ -61,11 +61,11 @@ const BookingInstructions = () => {
               )}
 
               {step.hasAction && (
-                <p
-                  className="whatsapp-booking-btn"
-                >
-                  Send Proof
-                </p>
+                
+               
+                  <a href="https://wa.me/2347036996389" className="whatsapp-booking-btn">
+               Send Proof
+          </a>
               )}
             </div>
           ))}

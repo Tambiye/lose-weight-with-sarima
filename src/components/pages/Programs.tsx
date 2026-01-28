@@ -9,13 +9,14 @@ const programData = [
     desc: "Kickstart weight loss and improve overall fitness.",
     vip: false,
   },
-  {
-    id: 2,
-    title: "4 Weeks Full Body Class",
-    price: "₦7,000",
-    desc: "Build strength, burn fat, and improve endurance.",
-    vip: false,
-  },
+{
+  id: 2,
+  title: "4 Weeks Meal Plan (DIY)",
+  price: "₦5,000",
+desc: "Self-guided meal plan for healthy weight loss.",
+  vip: false,
+},
+
   {
     id: 3,
     title: "4 Weeks Tummy Blast Class",
@@ -86,14 +87,23 @@ const Programs = () => {
               {/* Added the features list here */}
               <div className="program-card-body">
           <ul>
-  {/* Base for ALL plans */}
-  <li>Live workout sessions</li>
-  <li>Fat-burning training</li>
-  <li> Nutrition guidance</li>
-  <li>Progress tracking</li>
+   {item.id === 2 ? (
+    <>
+      <li>4-week structured meal guide</li>
+      <li>Affordable, easy-to-find food options</li>
+      <li>Portion control tips for sustainable results</li>
+    </>
+  ) : (
+    <>
+      <li>Live workout sessions</li>
+      <li>Fat-burning training</li>
+      <li>Nutrition guidance</li>
+      <li>Progress tracking</li>
+    </>
+  )}
 
   {/* Extra for medium & long programs */}
-  {(item.id === 2 || item.id === 3 || item.id === 4 || item.id === 5 || item.id === 7) && (
+  {( item.id === 3 || item.id === 4 || item.id === 5 || item.id === 7) && (
     <li> Goal-focused results</li>
   )}
 

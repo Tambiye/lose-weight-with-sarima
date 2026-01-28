@@ -5,20 +5,21 @@ export default function Testimonials() {
   <div className="about-hero-overlay">
     <div className="about-hero-grid">
 
-      <div className="about-hero-card">
-        <img src="/public/images/lose-weight.png" alt="Lose Weight" />
-        <h2>Lose Weight</h2>
-      </div>
+     <div className="about-hero-card">
+  <img src="/images/lose-weight.png" alt="Lose Weight" />
+  <h2>Lose Weight</h2>
+</div>
 
-      <div className="about-hero-card">
-        <img src="/public/images/confidence.png" alt="Gain Confidence" />
-        <h2>Gain Confidence</h2>
-      </div>
+<div className="about-hero-card">
+  <img src="/images/confidence.png" alt="Gain Confidence" />
+  <h2>Gain Confidence</h2>
+</div>
 
-      <div className="about-hero-card">
-        <img src="/public/images/coachA.png" alt="With Coach Amyra" />
-        <h2>With Coach Amyra</h2>
-      </div>
+<div className="about-hero-card">
+  <img src="/images/coachA.png" alt="With Coach Amyra" />
+  <h2>With Coach Amyra</h2>
+</div>
+
 
     </div>
   </div>
