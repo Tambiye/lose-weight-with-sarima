@@ -517,7 +517,7 @@ body {
     flex-direction: column;
     position: relative;
     z-index: 3;
-    max-width: 620px;
+    max-width: 690px;
 }
 
 .hero h1 {
@@ -563,25 +563,24 @@ body {
 }
 
 .hero-trust {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 14px 26px;
-    margin-bottom: 44px;
+    max-width:400px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px 12px;
+  margin-bottom: 44px;
 }
 
 .hero-trust span {
-    font-size: 14px;
-    font-weight: 600;
-    opacity: 0.9;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    padding: 6px 12px;
-   border-radius: 5px;
-    color: #00d9ff;
-        background: rgba(0, 217, 255, 0.14);
-        border: 1px solid rgba(0, 217, 255, 0.25);
+  font-size: 14px;
+  font-weight:900;
+  opacity: 0.9;
+  display: flex;
+  align-items: center; 
+  justify-content: flex-start;
+
+  padding:2px 5px;
+  
+  color: #00d9ff;
 }
 
 .hero-cta {
@@ -590,72 +589,109 @@ body {
     flex-wrap: wrap;
 }
 
+
+
 .hero-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     padding: 15px 36px;
     font-size: 18px;
-    font-weight: 700;
-    border-radius: 8px;
+    font-weight: 900;
     text-decoration: none;
-    transition: all 0.25s ease;
     white-space: nowrap;
     width: 300px;
     height: 56px;
+
+    position: relative;
+    border-radius: 14px;
+    border: none;
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        background 0.25s ease;
 }
 
-/* PRIMARY */
+.hero-btn::before {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border-radius: 18px;
+    pointer-events: none;
+    border: 2px solid transparent;
+
+    transition: border-color 0.25s ease;
+}
+
+
+
 .hero-btn.primary {
     background: linear-gradient(135deg, #00d9ff, #00b8d9);
-        color: #0a0f1e;
-        box-shadow:
-            0 14px 35px rgba(0, 217, 255, 0.35),
-            inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    color: #0a0f1e;
+
+    /* INNER OUTLINE */
+    box-shadow:
+        inset 0 0 0 2px rgba(0, 217, 255, 0.65),
+        0 14px 35px rgba(0, 217, 255, 0.35);
+}
+
+.hero-btn.primary::before {
+    border-color: rgba(0, 217, 255, 0.45);
 }
 
 .hero-btn.primary:hover {
     transform: translateY(-3px);
-        box-shadow: 0 22px 45px rgba(0, 217, 255, 0.45);
+    box-shadow:
+        inset 0 0 0 2px rgba(0, 217, 255, 0.9),
+        0 22px 45px rgba(0, 217, 255, 0.45);
 }
 
-/* SECONDARY */
+.hero-btn.primary:hover::before {
+    border-color: rgba(0, 217, 255, 0.85);
+}
+
+
+
 .hero-btn.secondary {
-    border: 2px solid rgba(255, 255, 255, 0.25);
-    color: #f8fafc;
     background: rgba(255, 255, 255, 0.04);
+    color: #f8fafc;
+
+   
+    box-shadow:
+        inset 0 0 0 2px rgba(255, 255, 255, 0.25);
+}
+
+.hero-btn.secondary::before {
+    border-color: rgba(255, 255, 255, 0.35);
 }
 
 .hero-btn.secondary:hover {
     background: rgba(255, 255, 255, 0.08);
-    border-color: rgba(255, 255, 255, 0.45);
     transform: translateY(-3px);
+
+    box-shadow:
+        inset 0 0 0 2px rgba(255, 255, 255, 0.45);
 }
+
+.hero-btn.secondary:hover::before {
+    border-color: rgba(255, 255, 255, 0.65);
+}
+
 
 .hero-btn:active {
     transform: translateY(-1px);
 }
 
 .hero-btn:focus-visible {
-    outline: 3px solid rgba(0, 217, 255, 0.55);
-    outline-offset: 4px;
-}
-.reviews {
-    color: #ffffff;
-    font-weight: 700;
-    transition: opacity 0.8s ease-in-out;
+    outline: none;
 }
 
-.scroll-indicator {
-    position: absolute;
-    bottom: 30px;
-    left: 50%;
-    transform: translateX(-50%);
-    opacity: 0.6;
-    z-index: 3;
+.hero-btn:focus-visible::before {
+    border-color: rgba(0, 217, 255, 0.95);
 }
 
-/* RESPONSIVE BREAKPOINTS */
+
 
 @media (max-width: 1200px) {
     .hero {
@@ -689,10 +725,13 @@ body {
                 rgba(2, 6, 23, 0.75) 100%);
     }
 
-    .hero-trust {
-        justify-content: center;
-    }
+.hero-trust {margin-left:auto;margin-right:auto
 
+  
+}
+
+.hero-trust span{  justify-content: center;
+          align-items: center;}
     .hero-cta {
         justify-content: center;
     }
@@ -1300,12 +1339,14 @@ body {
 .who-we-are-content p {
     font-family: 'Clash Display', sans-serif;
     font-size: clamp(1rem, 1.5vw, 1.2rem);
-    font-weight: 500;
+    font-weight: 900;
     line-height: 1.9;
     color: #444;
     margin-bottom: 22px;
     transition: color 0.3s ease;
     padding-top: 50px;
+    padding-left:1.15rem;
+    padding-right:1.15rem;
     
 }
 
@@ -2114,7 +2155,6 @@ body {
 }
 .contact-us-section a {
     color: #00d9ff;
-    /* bright accent matching buttons */
     text-decoration: none;
     transition: color 0.25s ease;
 }
@@ -2122,7 +2162,7 @@ body {
 .contact-us-section a:hover {
     text-decoration: underline;
     color: #00b8d9;
-    /* slightly darker on hover for contrast */
+   
 }
 
 .contact-info {
@@ -2133,7 +2173,6 @@ body {
     font-size: 12px;
     letter-spacing: 2px;
     color: #00d9ff;
-    /* accent color */
     font-weight: 700;
     margin-bottom: 14px;
     text-transform: uppercase;
@@ -2143,7 +2182,7 @@ body {
     font-size: clamp(1.8rem, 3.5vw, 2.2rem);
     line-height: 1.4;
     color: #f8fafc;
-    /* bright text */
+ 
     max-width: 580px;
 }
 
@@ -2377,10 +2416,10 @@ body {
 
     .contact-form button {
         padding: 16px;
-        /* Larger tap target for mobile */
+        
     }
 }
-/* PROGRAMS SECTION */
+
 
 
 
@@ -3962,29 +4001,11 @@ background: #0a0f1e;
 .results-grid img {
     background: linear-gradient(90deg, #1e293b 0%, #334155 50%, #1e293b 100%);
     background-size: 200% 100%;
-    animation: shimmer 1.5s infinite;
+   
 }
 
-@keyframes shimmer {
-    0% {
-        background-position: -200% 0;
-    }
 
-    100% {
-        background-position: 200% 0;
-    }
-}/* For images */
-.hero-bg img,
-.results-grid img {
-    background: linear-gradient(90deg, #1e293b 0%, #334155 50%, #1e293b 100%);
-    background-size: 200% 100%;
-    animation: shimmer 1.5s infinite;
-}
 
-@keyframes shimmer {
-    0% { background-position: -200% 0; }
-    100% { background-position: 200% 0; }
-}
 
 @font-face {
     font-family: 'Clash Display';
@@ -3996,7 +4017,7 @@ background: #0a0f1e;
 
 }
 
-/* Add contain for better rendering */
+
 .achievement-card,
 .program-card,
 .why-card {

@@ -9,7 +9,7 @@ export default function Contact() {
 
        
         <div className="contact-details">
-          <p><strong>Phone / WhatsApp:</strong> +2347036996389</p>
+        
           <p><strong>Email:</strong> <a href="mailto:Samy2envy@gmail.com">Samy2envy@gmail.com</a></p>
           <p><strong>Social Media:</strong></p>
           <ul>

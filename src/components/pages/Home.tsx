@@ -54,11 +54,13 @@ const Home: React.FC = () => {
       no starvation, no extreme dieting, no false promises.
     </p>
 <div className="hero-trust">
-  <span>✔ Personal transformation</span>
-  <span>✔ Real people, real results</span>
-  <span>✔ Expert‑guided coaching</span>
-  <span>✔ Built for busy lifestyles</span>
+  <span>✔ Personal transformations</span>
+  <span>✔ Real participant results</span>
+  <span>✔ Coach-guided programs</span>
+  <span>✔ Busy-friendly structure</span>
 </div>
+
+
 
 
 
