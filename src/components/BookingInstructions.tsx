@@ -12,7 +12,8 @@ const BookingInstructions = () => {
   {
     id: "02",
     title: "Secure Payment",
-    desc: "Transfer the program fee to our official business account. Secure and direct.",
+   desc: "Transfer the program fee to our official Selar account using a secure and trusted payment process.",
+
     isPayment: true,
     icon: CreditCard,
   },
@@ -53,11 +54,12 @@ const BookingInstructions = () => {
               <p>{step.desc}</p>
 
               {step.isPayment && (
-                <div className="payment-box">
-                  <p><strong>First Bank</strong></p>
-                  <p className="acc-num">3202009042</p>
-                  <p className="acc-name">Uzochukwu Sarah Samira</p>
-                </div>
+                
+                <a href="https://selar.com/standardprogram" className="whatsapp-booking-btn">
+  <strong>Pay Here </strong>
+</a>
+
+          
               )}
 
               {step.hasAction && (
