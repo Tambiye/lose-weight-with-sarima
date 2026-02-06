@@ -52,7 +52,7 @@ const Footer = () => {
           <ul>
             <li><Link to="/programs">21 Days Full Body</Link></li>
             <li><Link to="/programs">4 Weeks Tummy Blast</Link></li>
-            <li><Link to="/programs">Men's Strength Class</Link></li>
+            <li><Link to="/programs">Fitmen Class</Link></li>
             <li><Link to="/programs">VIP Private Coaching</Link></li>
           </ul>
         </div>

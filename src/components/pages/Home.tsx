@@ -68,9 +68,10 @@ const Home: React.FC = () => {
       <a href="/programs" className="hero-btn primary">
         Start Your Transformation →
       </a>
-      <a href="/contact" className="hero-btn secondary">
-        Talk to Coach Amyra →
-      </a>
+   
+   <a href="https://selar.com/standardprogram"className="hero-btn secondary" >
+  <strong>Click Here To Join → </strong>
+</a>
     </div>
   </div>
 <div className="hero-bg">

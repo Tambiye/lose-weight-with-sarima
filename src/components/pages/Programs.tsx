@@ -2,20 +2,42 @@
 import { Link } from 'react-router-dom';
 
 const programData = [
-  {
-    id: 1,
-    title: "21 Days Full Body Class",
-    price: "₦5,000",
-    desc: "Kickstart weight loss and improve overall fitness.",
+  // {
+  //   id: 1,
+  //   title: "21 Days Full Body Class",
+  //   price: "₦5,000",
+  //   desc: "Kickstart weight loss and improve overall fitness.",
+  //   vip: false,
+  // },
+    {
+    id: 8,
+    title: "3 Months Private VIP",
+    price: "₦85,000",
+    desc: "Premium coaching for deep transformation.",
+    vip: true,
+  },
+    {
+    id: 6,
+    title: "4 Weeks Boss VIP Coaching",
+    price: "₦30,000 ",
+    desc: "One-on-one personalized coaching and accountability.",
+    vip: true,
+  },
+   {
+    id: 7,
+    title: "3 Months Group Program",
+    price: "₦20,000",
+    desc: "Long-term group program for lasting results.",
     vip: false,
   },
-{
-  id: 2,
-  title: "4 Weeks Meal Plan (DIY)",
-  price: "₦5,000",
-desc: "Self-guided meal plan for healthy weight loss.",
-  vip: false,
-},
+  {
+    id: 5,
+    title: "4 Weeks Men’s Class",
+    price: "₦10,000",
+    desc: "Strength-focused training tailored for men.",
+    vip: false,
+  },
+
 
   {
     id: 3,
@@ -31,34 +53,15 @@ desc: "Self-guided meal plan for healthy weight loss.",
     desc: "Safe workouts for moms (3 months postpartum & above).",
     vip: false,
   },
-  {
-    id: 5,
-    title: "4 Weeks Men’s Class",
-    price: "₦10,000",
-    desc: "Strength-focused training tailored for men.",
-    vip: false,
-  },
-  {
-    id: 7,
-    title: "3 Months Group Program",
-    price: "₦20,000",
-    desc: "Long-term group program for lasting results.",
-    vip: false,
-  },
-  {
-    id: 6,
-    title: "4 Weeks Boss VIP Coaching",
-    price: "₦30,000 / $25",
-    desc: "One-on-one personalized coaching and accountability.",
-    vip: true,
-  },
-  {
-    id: 8,
-    title: "3 Months Private VIP",
-    price: "₦85,000",
-    desc: "Premium one-on-one coaching for deep transformation.",
-    vip: true,
-  },
+ 
+{
+  id: 2,
+  title: "4 Weeks Meal Plan (DIY)",
+  price: "₦5,000",
+desc: "Self-guided meal plan for healthy weight loss.",
+  vip: false,
+},
+
 ];
 
 const Programs = () => {
@@ -95,7 +98,7 @@ const Programs = () => {
     </>
   ) : (
     <>
-      <li>Live workout sessions</li>
+      {/* <li>Live workout sessions</li> */}
       <li>Fat-burning training</li>
       <li>Nutrition guidance</li>
       <li>Progress tracking</li>
