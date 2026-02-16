@@ -75,11 +75,18 @@ const Home: React.FC = () => {
     </div>
   </div>
 <div className="hero-bg">
- <img 
-  className="main" 
-  src="/images/herocoach.jpeg" 
-  alt="Hero coach" 
+<img
+  className="hero-img desktop"
+  src="/images/herocoach.jpeg"
+  alt="Hero coach"
 />
+
+<img
+  className="hero-img mobile"
+  src="/images/confidence.png"
+  alt="Gain Confidence"
+/>
+
 
 </div>
 </section>
