@@ -1,5 +1,5 @@
 
-import { Link } from 'react-router-dom';
+
 
 const programData = [
   // {
@@ -8,27 +8,30 @@ const programData = [
   //   price: "₦5,000",
   //   desc: "Kickstart weight loss and improve overall fitness.",
   //   vip: false,
-  // },
-    {
+  
+  {
     id: 8,
     title: "3 Months Private VIP",
     price: "₦85,000",
     desc: "Premium coaching for deep transformation.",
     vip: true,
+    link: "https://selar.com/7b77z13979",
   },
-    {
+  {
     id: 6,
     title: "4 Weeks Boss VIP Coaching",
-    price: "₦30,000 ",
+    price: "₦30,000",
     desc: "One-on-one personalized coaching and accountability.",
     vip: true,
+    link: "https://selar.com/premiumclass",
   },
-   {
+  {
     id: 7,
     title: "3 Months Group Program",
     price: "₦20,000",
     desc: "Long-term group program for lasting results.",
     vip: false,
+    link: "https://selar.com/standardprogram",
   },
   {
     id: 5,
@@ -36,15 +39,15 @@ const programData = [
     price: "₦10,000",
     desc: "Strength-focused training tailored for men.",
     vip: false,
+    link: "https://selar.com/mensprogram",
   },
-
-
   {
     id: 3,
     title: "4 Weeks Tummy Blast Class",
     price: "₦7,000",
     desc: "Focused core workouts for tummy fat reduction.",
     vip: false,
+    link: "https://selar.com/470527718b",
   },
   {
     id: 4,
@@ -52,17 +55,19 @@ const programData = [
     price: "₦7,000",
     desc: "Safe workouts for moms (3 months postpartum & above).",
     vip: false,
+    link: "https://selar.com/zpo5v4zfi5",
   },
- 
-{
-  id: 2,
-  title: "4 Weeks Meal Plan (DIY)",
-  price: "₦5,000",
-desc: "Self-guided meal plan for healthy weight loss.",
-  vip: false,
-},
-
+  {
+    id: 2,
+    title: "4 Weeks Meal Plan (DIY)",
+    price: "₦5,000",
+    desc: "Self-guided meal plan for healthy weight loss.",
+    vip: false,
+    link: "https://selar.com/fx05m1755b",
+  },
 ];
+
+
 
 const Programs = () => {
   return (
@@ -124,14 +129,15 @@ const Programs = () => {
 </ul>
 
               </div>
-<Link
-  to="/booking"  // <-- updated route
+<a
+  href={item.link}
   className="join-btn"
+  target="_blank"
+  rel="noopener noreferrer"
   aria-label={`Join ${item.title}`}
 >
   {item.vip ? "Apply for VIP" : "Get Started"}
-</Link>
-            </div>
+</a>   </div>
           ))}
         </div>
       </div>

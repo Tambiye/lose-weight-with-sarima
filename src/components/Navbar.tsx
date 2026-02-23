@@ -1,7 +1,10 @@
-import { useState, useEffect } from "react";
+// Navbar.tsx ✅ (TypeScript + React Router + Lucide + Theme Toggle) - no errors
+import { useState, useEffect, useCallback } from "react";
 import { useLocation, Link } from "react-router-dom";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Sun, Moon } from "lucide-react";
+import { useTheme } from "./useTheme";
 
+type CSSVars = React.CSSProperties & { [key: `--${string}`]: string | number };
 
 function Navbar() {
   const location = useLocation();
@@ -11,88 +14,146 @@ function Navbar() {
   const [showBg, setShowBg] = useState(false);
   const [shrinkLogo, setShrinkLogo] = useState(false);
 
-  const toggleMenu = () => setIsOpen(prev => !prev);
-  const closeMenu = () => setIsOpen(false);
+  const { theme, toggleTheme } = useTheme();
 
+  const toggleMenu = useCallback(() => setIsOpen((prev) => !prev), []);
+  const closeMenu = useCallback(() => setIsOpen(false), []);
+
+  // Scroll behavior
   useEffect(() => {
     const handleScroll = () => {
       if (isHome) {
-        // Show background when scrolling past hero section (100vh)
         const heroHeight = window.innerHeight;
         setShowBg(window.scrollY > heroHeight);
       } else {
-        // Other pages: always show background
         setShowBg(true);
       }
       setShrinkLogo(window.scrollY > 100);
     };
 
     handleScroll();
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+
     return () => window.removeEventListener("scroll", handleScroll);
   }, [isHome]);
 
+  // Lock body scroll when mobile menu open
   useEffect(() => {
     document.body.style.overflow = isOpen ? "hidden" : "auto";
+    return () => {
+      document.body.style.overflow = "auto";
+    };
   }, [isOpen]);
 
- 
+  // Close menu + scroll to top on route change
+  useEffect(() => {
+    setIsOpen(false);
+    window.scrollTo(0, 0);
+  }, [location.pathname]);
 
-useEffect(() => {
-  setIsOpen(false); // close menu on route change
-  window.scrollTo(0, 0);
-}, [location.pathname]);
+  // Non-home pages: force bg + shrink
+  useEffect(() => {
+    setShowBg(!isHome);
+    setShrinkLogo(!isHome);
+  }, [isHome]);
 
-useEffect(() => {
-  setShowBg(!isHome);
-  setShrinkLogo(!isHome);
-}, [isHome]);
+  const linkStyle = (i: number): CSSVars => ({ "--i": i });
 
   return (
-    <>
-      <nav className={`navbar ${showBg ? "navbar-bg" : ""}`}>
-   <Link to="/" className={`logo ${shrinkLogo ? "shrink" : ""}`} onClick={closeMenu}>
-  <h2>
-    AMY<span className="highlight">RA</span>
-  </h2>
-</Link>
+    <nav className={`navbar ${showBg ? "navbar-bg" : ""}`}>
+      <Link
+        to="/"
+        className={`logo ${shrinkLogo ? "shrink" : ""}`}
+        onClick={closeMenu}
+      >
+        <h2>
+          AMY<span className="highlight">RA</span>
+        </h2>
+      </Link>
 
+      {/* Desktop links */}
+      <ul className="nav-links">
+        <li>
+          <Link to="/" onClick={closeMenu}>
+            Home
+          </Link>
+        </li>
+        <li>
+          <Link to="/testimonials" onClick={closeMenu}>
+            About us
+          </Link>
+        </li>
+        <li>
+          <Link to="/programs" onClick={closeMenu}>
+            Programs
+          </Link>
+        </li>
+        <li>
+          <Link to="/contact" onClick={closeMenu}>
+            Contact Us
+          </Link>
+        </li>
+        <li> <button
+          className="theme-toggle"
+          onClick={toggleTheme}
+          type="button"
+          aria-label="Toggle theme"
+          title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+        >
+          {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
+        </button></li>
+      </ul>
 
-      
-<button
-  className="hamburger"
-  onClick={toggleMenu}
-  aria-label="Toggle menu"
->
-  {isOpen ? <X size={28} /> : <Menu size={28} />}
-</button>
+      {/* Right controls */}
+      <div className="nav-actions">
 
-        <ul className="nav-links">
-          <li><Link to="/">Home</Link></li>
-          <li><Link to="/testimonials">About us</Link></li>
-          <li><Link to="/programs">Programs</Link></li>
-          <li><Link to="/contact">Contact Us</Link></li>
-        </ul>
-
-        <Link to="/booking" className="booking-btn">
+        <Link to="/booking" className="booking-btn" onClick={closeMenu}>
           Book Now
         </Link>
-<div
-  className={`mobile-overlay ${isOpen ? "active" : ""}`}
-  onClick={closeMenu}
-/>
-      <div className={`mobile-menu ${isOpen ? "active" : ""}`}>
-        
-  <Link to="/" onClick={closeMenu} style={{ '--i': 0 } as React.CSSProperties}>Home</Link>
-  <Link to="/testimonials" onClick={closeMenu} style={{ '--i': 1 } as React.CSSProperties}>About Us</Link>
-  <Link to="/programs" onClick={closeMenu} style={{ '--i': 2 } as React.CSSProperties}>Programs</Link>
-  <Link to="/contact" onClick={closeMenu} style={{ '--i': 3 } as React.CSSProperties}>Contact Us</Link>
-  <Link to="/booking" onClick={closeMenu} style={{ '--i': 4 } as React.CSSProperties}>Book Us</Link>
-</div>
-      </nav>
 
-     {/* <div className={`mobile-overlay ${isOpen ? "active" : ""}`} /> */}
-    </>
+        <button
+          className="hamburger"
+          onClick={toggleMenu}
+          aria-label="Toggle menu"
+          type="button"
+        >
+          {isOpen ? <X size={28} /> : <Menu size={28} />}
+        </button>
+      </div>
+
+      {/* Overlay */}
+      <div
+        className={`mobile-overlay ${isOpen ? "active" : ""}`}
+        onClick={closeMenu}
+        role="button"
+        aria-label="Close menu overlay"
+        tabIndex={-1}
+      />
+
+      {/* Mobile menu */}
+      <div className={`mobile-menu ${isOpen ? "active" : ""}`}>
+        <Link to="/" onClick={closeMenu} style={linkStyle(0)}>
+          Home
+        </Link>
+        <Link to="/testimonials" onClick={closeMenu} style={linkStyle(1)}>
+          About Us
+        </Link>
+        <Link to="/programs" onClick={closeMenu} style={linkStyle(2)}>
+          Programs
+        </Link>
+        <Link to="/contact" onClick={closeMenu} style={linkStyle(3)}>
+          Contact Us
+        </Link>
+        <Link to="/booking" onClick={closeMenu} style={linkStyle(4)}>
+          Book Us
+        </Link>
+
+      
+        <button className="theme-toggle mobile" onClick={toggleTheme} type="button">
+          {theme === "dark" ? "Light Mode" : "Dark Mode"}
+        </button>
+      </div>
+    </nav>
   );
 }
 
