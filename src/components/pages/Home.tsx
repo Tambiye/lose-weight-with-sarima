@@ -119,7 +119,7 @@ const Home: React.FC = () => {
   </div>
   
       <a href="/programs" className="program-cta">
-        Start your journey ➜
+        Start Your Transformation ➜
       </a>
 
   <div className="image-grid">
@@ -200,9 +200,9 @@ const Home: React.FC = () => {
   <h2>What Sets Coach Amyra Apart</h2>
   <p className="why-subtext">
     Our coaching focuses on
-    <span className="highlight2"> sustainable weight loss</span>,
-    <span className="highlight2"> daily discipline</span>, and
-    <span className="highlight2"> results you can actually maintain</span>,
+     sustainable weight loss,
+    daily discipline, and
+   results you can actually maintain,
     so you can succeed without pressure, starvation, or unrealistic rules.
   </p>
 </div>

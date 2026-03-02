@@ -1,3 +1,75 @@
+@font-face {
+    font-family: "Clash Display";
+    src: url("/fonts/ClashDisplay_Complete/Fonts/WEB/fonts/ClashDisplay-Extralight.woff2") format("woff2"),
+        url("/fonts/ClashDisplay_Complete/Fonts/WEB/fonts/ClashDisplay-Extralight.woff") format("woff");
+    font-weight: 200;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Clash Display";
+    src: url("/fonts/ClashDisplay_Complete/Fonts/WEB/fonts/ClashDisplay-Light.woff2") format("woff2"),
+        url("/fonts/ClashDisplay_Complete/Fonts/WEB/fonts/ClashDisplay-Light.woff") format("woff");
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Clash Display";
+    src: url("/fonts/ClashDisplay_Complete/Fonts/WEB/fonts/ClashDisplay-Regular.woff2") format("woff2"),
+        url("/fonts/ClashDisplay_Complete/Fonts/WEB/fonts/ClashDisplay-Regular.woff") format("woff");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Clash Display";
+    src: url("/fonts/ClashDisplay_Complete/Fonts/WEB/fonts/ClashDisplay-Medium.woff2") format("woff2"),
+        url("/fonts/ClashDisplay_Complete/Fonts/WEB/fonts/ClashDisplay-Medium.woff") format("woff");
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Clash Display";
+    src: url("/fonts/ClashDisplay_Complete/Fonts/WEB/fonts/ClashDisplay-Semibold.woff2") format("woff2"),
+        url("/fonts/ClashDisplay_Complete/Fonts/WEB/fonts/ClashDisplay-Semibold.woff") format("woff");
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Clash Display";
+    src: url("/fonts/ClashDisplay_Complete/Fonts/WEB/fonts/ClashDisplay-Bold.woff2") format("woff2"),
+        url("/fonts/ClashDisplay_Complete/Fonts/WEB/fonts/ClashDisplay-Bold.woff") format("woff");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Clash Display";
+    src: url("/fonts/ClashDisplay_Complete/Fonts/WEB/fonts/ClashDisplay-Extrabold.woff2") format("woff2"),
+        url("/fonts/ClashDisplay_Complete/Fonts/WEB/fonts/ClashDisplay-Extrabold.woff") format("woff");
+    font-weight: 800;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Clash Display";
+    src: url("/fonts/ClashDisplay_Complete/Fonts/WEB/fonts/ClashDisplay-Black.woff2") format("woff2"),
+        url("/fonts/ClashDisplay_Complete/Fonts/WEB/fonts/ClashDisplay-Black.woff") format("woff");
+    font-weight: 900;
+    font-style: normal;
+    font-display: swap;
+}
+
 :root {
     --bg1: #ffffff;
     --bg2: #f0f4f8;
@@ -218,6 +290,7 @@
 
     /* FOOTER TOKENS — DARK */
     --footer-bg: #0f172a;
+    --footer-bg-2: #020617;
     --footer-border: rgba(255, 255, 255, 0.05);
 
     --footer-heading: var(--section-fg);
@@ -266,15 +339,10 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: "clash display", sans-serif;
+    font-family: "Clash Display", sans-serif;
 }
 
-@font-face {
-    font-family: 'Clash Display';
-    src: url('/fonts/ClashDisplay_Complete/Fonts/OTF/ClashDisplay-Extralight.otf') format('opentype');
-    font-weight: 200;
-    font-style: normal;
-}
+
 
 body {
     background: linear-gradient(135deg, var(--bg1), var(--bg2));
@@ -324,7 +392,7 @@ body {
 .logo h2 {
     margin: 0;
     font-size: clamp(1.4rem, 3vw, 1.9rem);
-    font-weight: 700;
+    font-weight: 800;
     letter-spacing: 0.5px;
     color: var(--navText);
     text-decoration: none !important;
@@ -414,7 +482,7 @@ body {
     color: var(--navText);
     text-decoration: none;
     font-size: clamp(14px, 1.5vw, 15px);
-    font-weight: 500;
+    font-weight: 600;
     transition: color 0.25s ease;
     position: relative;
     display: block;
@@ -445,7 +513,7 @@ body {
 }
 
 .nav-links li a.active {
-    font-weight: 600;
+    font-weight: 700;
     opacity: 1;
 }
 
@@ -455,10 +523,10 @@ body {
 .booking-btn {
     background: linear-gradient(135deg, #00d9ff, #0ea5e9);
     color: #ffffff;
-    padding: clamp(10px, 1.2vw, 12px) clamp(18px, 2vw, 22px);
+    padding: clamp(12px, 1.4vw, 14px) clamp(22px, 2.5vw, 26px);
     border-radius: 10px;
     font-size: clamp(13px, 1.4vw, 14px);
-    font-weight: 600;
+    font-weight: 700;
     text-decoration: none;
     display: inline-flex;
     align-items: center;
@@ -558,7 +626,7 @@ body {
 .mobile-menu-header {
     padding: 0 24px 20px;
     font-size: 11px;
-    font-weight: 700;
+    font-weight: 800;
     letter-spacing: 1.2px;
     text-transform: uppercase;
     color: var(--muted-text);
@@ -568,11 +636,11 @@ body {
 }
 
 .mobile-menu a {
-    padding: 13px 24px;
+    padding: 15px 24px;
     color: var(--menuText);
     text-decoration: none;
     font-size: 15px;
-    font-weight: 500;
+    font-weight: 600;
     display: flex;
     align-items: center;
     gap: 10px;
@@ -604,16 +672,16 @@ body {
 }
 
 .mobile-menu a.active {
-    font-weight: 600;
+    font-weight: 700;
 }
 
 /* Book Us CTA — stands apart at bottom */
 .mobile-menu a:last-child {
     margin: 16px 20px 24px;
-    padding: 14px 20px;
+    padding: 16px 20px;
     background: linear-gradient(135deg, #00d9ff, #0ea5e9);
     color: #0a0f1e;
-    font-weight: 700;
+    font-weight: 800;
     border-radius: 12px;
     text-align: center;
     justify-content: center;
@@ -712,7 +780,7 @@ body {
     padding: 13px 20px;
     border-radius: 12px;
     font-size: 14px;
-    font-weight: 600;
+    font-weight: 700;
     letter-spacing: 0.3px;
     background: var(--menuHoverBg);
     color: var(--accent);
@@ -918,9 +986,10 @@ body {
     object-fit: cover;
     object-position: center center;
 }
+
 .hero-img.mobile-light,
 .hero-img.mobile-dark {
-  display: none;
+    display: none;
 }
 
 
@@ -943,15 +1012,15 @@ body {
     font-size: clamp(30px, 5vw, 46px);
     font-weight: 900;
     font-family: 'Clash Display', sans-serif;
-    line-height: 1.18;
-    margin-bottom: 1.5rem;
+    line-height: 1.15;
+    margin-bottom: 1.8rem;
     color: var(--hero-title);
     letter-spacing: -0.8px;
     text-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
 }
 
 .hero h1 .muted {
-    font-weight: 500;
+    font-weight: 600;
     opacity: 0.85;
     font-size: 0.9em;
 }
@@ -963,7 +1032,7 @@ body {
 }
 
 .hero h1 span {
-    font-weight: 800;
+    font-weight: 900;
     background: linear-gradient(135deg, #4fdfff, #1bb6d9);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -973,10 +1042,10 @@ body {
 
 .hero p {
     font-size: clamp(15px, 2.2vw, 17px);
-    line-height: 1.75;
-    margin-bottom: 32px;
+    line-height: 1.65;
+    margin-bottom: 36px;
     color: var(--hero-body);
-    font-family: "Inter", system-ui, sans-serif;
+    font-family: "Clash Display", sans-serif;
 }
 
 .hero-trust {
@@ -1008,7 +1077,7 @@ body {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 15px 36px;
+    padding: 16px 40px;
     font-size: 18px;
     font-weight: 900;
     text-decoration: none;
@@ -1146,94 +1215,103 @@ body {
 }
 
 @media (max-width: 768px) {
-  .hero-img.desktop {
-    display: none;
-  }
+    .hero-img.desktop {
+        display: none;
+    }
 
-  .hero-img.mobile {
-    display: block;
-    object-position: center top;
-    transform: scale(1.03);
-  }
+    .hero-img.mobile {
+        display: block;
+        object-position: center top;
+        transform: scale(1.03);
+    }
 
-  .hero {
-    padding-top: 120px;
-    padding-bottom: 64px;
-    background: var(--hero-bg);
-    flex-direction: column;
-    text-align: center;
-    justify-content: center;
-  }
+    .hero {
+        padding-top: 120px;
+        padding-bottom: 64px;
+        background: var(--hero-bg);
+        flex-direction: column;
+        text-align: center;
+        justify-content: center;
+    }
 
- 
-  .hero {
-  --z-bg: 1;
-  --z-img: 3;
-  --z-overlay: 1;
-  --z-content: 2;
-}
 
-.hero-bg { z-index: var(--z-bg); }
-.hero-img { z-index: var(--z-img); }
-.hero-overlay { z-index: var(--z-overlay); }
-.hero-content { z-index: var(--z-content); }
+    .hero {
+        --z-bg: 1;
+        --z-img: 3;
+        --z-overlay: 1;
+        --z-content: 2;
+    }
 
-/* Light mode override (pick your desired order) */
-[data-theme="light"] .hero {
-  --z-bg: 1;
-  --z-img: 1;
-  --z-overlay: 2;
-  --z-content: 3;
-}
+    .hero-bg {
+        z-index: var(--z-bg);
+    }
 
-  .hero h1 {
-    line-height: 1.2;
-    letter-spacing: -0.4px;
-    text-shadow: 0 10px 34px rgba(0, 0, 0, 0.65);
-  }
+    .hero-img {
+        z-index: var(--z-img);
+    }
 
-  .hero p {
-    max-width: 90%;
-    margin-left: auto;
-    margin-right: auto;
-  }
+    .hero-overlay {
+        z-index: var(--z-overlay);
+    }
 
-  .hero-trust {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 10px;
-    margin-left: auto;
-    margin-right: auto;
-  }
+    .hero-content {
+        z-index: var(--z-content);
+    }
 
-  .hero-trust span {
-    font-size: 13px;
-    padding: 6px 10px;
-  }
+    /* Light mode override (pick your desired order) */
+    [data-theme="light"] .hero {
+        --z-bg: 1;
+        --z-img: 1;
+        --z-overlay: 2;
+        --z-content: 3;
+    }
 
-  .hero-cta {
-    flex-direction: column;
-    gap: 14px;
-    width: 100%;
-    max-width: 420px;
-    margin: 0 auto;
-  }
+    .hero h1 {
+        line-height: 1.2;
+        letter-spacing: -0.4px;
+        text-shadow: 0 10px 34px rgba(0, 0, 0, 0.65);
+    }
 
-  .hero-btn {
-    width: 100%;
-    transform: translateZ(0);
-  }
+    .hero p {
+        max-width: 90%;
+        margin-left: auto;
+        margin-right: auto;
+    }
 
-  .hero-overlay {
-    background:
-      radial-gradient(
-        800px 520px at 50% 15%,
-        var(--hero-glow),
-        transparent 60%
-      ),
-      var(--hero-overlay);
-  }
+    .hero-trust {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-trust span {
+        font-size: 13px;
+        padding: 6px 10px;
+    }
+
+    .hero-cta {
+        flex-direction: column;
+        gap: 14px;
+        width: 100%;
+        max-width: 420px;
+        margin: 0 auto;
+    }
+
+    .hero-btn {
+        width: 100%;
+        transform: translateZ(0);
+    }
+
+    .hero-overlay {
+        background:
+            radial-gradient(800px 520px at 50% 15%,
+                var(--hero-glow),
+                transparent 60%),
+            var(--hero-overlay);
+    }
 }
 
 @media (max-width: 420px) {
@@ -1273,8 +1351,8 @@ body {
 
     .hero h1 {
         font-size: 26px;
-        line-height: 1.22;
-        margin-bottom: 1rem;
+        line-height: 1.2;
+        margin-bottom: 1.2rem;
         letter-spacing: -0.3px;
     }
 
@@ -1301,7 +1379,7 @@ body {
 
     .hero-btn {
         font-size: 15px;
-        padding: 14px 18px;
+        padding: 16px 20px;
         width: 100%;
     }
 }
@@ -1330,7 +1408,7 @@ body {
 .achievements-text h2 {
     font-family: 'Clash Display', sans-serif;
     font-size: 0.9rem;
-    font-weight: 600;
+    font-weight: 700;
     margin: 0;
     text-transform: uppercase;
     color: #00d9ff;
@@ -1341,9 +1419,9 @@ body {
     margin: 0;
     font-family: 'Clash Display', sans-serif;
     font-size: 2.5rem;
-    line-height: 1.2;
+    line-height: 1.15;
     color: var(--section-fg);
-    font-weight: 600;
+    font-weight: 700;
     max-width: 1400px;
     letter-spacing: -1px;
 }
@@ -1357,9 +1435,9 @@ body {
     font-family: 'Clash Display', sans-serif;
     font-size: 1.25rem;
     color: var(--muted-text);
-    line-height: 1.4;
+    line-height: 1.5;
     max-width: 1000px;
-    font-weight: 600;
+    font-weight: 700;
 }
 
 .achievement-btn {
@@ -1368,14 +1446,14 @@ body {
     height: auto;
     border: none;
     border-radius: 15px;
-    padding: 18px 40px;
+    padding: 20px 42px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     color: #0a0f1e;
     font-family: 'Clash Display', sans-serif;
     font-size: 22px;
-    font-weight: 600;
+    font-weight: 700;
     text-decoration: none;
     cursor: pointer;
     transition: all 0.3s ease;
@@ -1475,7 +1553,7 @@ body {
 .achievement-card h3 {
     font-family: 'Clash Display', sans-serif;
     font-size: 1.8rem;
-    font-weight: 600;
+    font-weight: 700;
     color: #00d9ff;
     line-height: 1;
     text-decoration: #00b8d9 underline;
@@ -1485,7 +1563,7 @@ body {
 .achievement-card p {
     font-family: 'Clash Display', sans-serif;
     font-size: 1.2rem;
-    font-weight: 400;
+    font-weight: 500;
     color: var(--muted-text);
     padding: 0.2rem;
     line-height: 1.2;
@@ -1762,7 +1840,7 @@ body {
 .highlight {
 
     color: #038edc;
-    font-weight: 600;
+    font-weight: 700;
 }
 
 
@@ -1799,11 +1877,11 @@ body {
     font-family: 'Clash Display', sans-serif;
     font-size: clamp(1rem, 1.5vw, 1.2rem);
     font-weight: 900;
-    line-height: 1.9;
+    line-height: 1.8;
     color: #444;
     margin-bottom: 22px;
     transition: color 0.3s ease;
-    padding-top: 50px;
+    padding-top: 40px;
     padding-left: 1.15rem;
     padding-right: 1.15rem;
 
@@ -1816,8 +1894,8 @@ body {
 .quote-text {
     font-family: 'Clash Display', sans-serif;
     font-size: clamp(1.5rem, 3vw, 2.2rem);
-    font-weight: 600;
-    line-height: 1.5;
+    font-weight: 700;
+    line-height: 1.4;
     color: #1a1a1a;
     margin-bottom: 35px;
     max-width: 600px;
@@ -1839,7 +1917,7 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: clamp(14px, 2vw, 18px) clamp(28px, 4vw, 50px);
+    padding: clamp(16px, 2.2vw, 20px) clamp(32px, 4vw, 50px);
 
     color: #0a0f1e;
     font-family: 'Clash Display', sans-serif;
@@ -2125,8 +2203,8 @@ body {
 
 .what-we-do-text h2 {
     font-size: 2.8rem;
-    font-weight: 700;
-    margin-bottom: 22px;
+    font-weight: 800;
+    margin-bottom: 28px;
     color: #0ea5e9;
     letter-spacing: -0.02em;
     font-family: 'Clash Display', sans-serif;
@@ -2135,9 +2213,9 @@ body {
 
 .what-we-do-text .intro {
     font-size: 1.2rem;
-    line-height: 1.8;
+    line-height: 1.7;
     color: #1a1a1a;
-    font-weight: 800;
+    font-weight: 900;
     margin-bottom: 18px;
     font-family: 'Clash Display', sans-serif;
 
@@ -2145,8 +2223,8 @@ body {
 
 .what-we-do-text .closing {
     font-size: 1.2rem;
-    line-height: 1.8;
-    font-weight: 800;
+    line-height: 1.7;
+    font-weight: 900;
     color: #1a1a1a;
     margin-bottom: 35px;
     font-family: 'Clash Display', sans-serif;
@@ -2207,10 +2285,10 @@ body {
     background: linear-gradient(135deg, #00d9ff 0%, #00b8d9 100%);
     color: #0a0f1e;
     font-family: 'Clash Display', sans-serif;
-    padding: 14px 36px;
+    padding: 16px 40px;
     border-radius: 12px;
     text-decoration: none;
-    font-weight: 600;
+    font-weight: 700;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -2354,8 +2432,8 @@ body {
 .section-title {
     text-align: center;
     font-size: 3rem;
-    font-weight: 600;
-    margin-bottom: 60px;
+    font-weight: 700;
+    margin-bottom: 70px;
     color: var(--section-fg);
     font-family: 'Clash Display', sans-serif;
 }
@@ -2369,7 +2447,7 @@ body {
 
 .story-item h3 {
     font-size: 1.15rem;
-    font-weight: 600;
+    font-weight: 700;
     margin-bottom: 16px;
     color: #00d9ff;
     /* cyan accent for headings */
@@ -2380,7 +2458,7 @@ body {
     font-size: 1rem;
     line-height: 1.7;
     color: var(--section-muted);
-    font-weight: 400;
+    font-weight: 500;
     font-family: 'Clash Display', sans-serif;
 }
 
@@ -2546,7 +2624,7 @@ body {
     position: relative;
     display: inline-block;
     font-size: 2.4rem;
-    font-weight: 700;
+    font-weight: 800;
     /* slightly bolder for impact */
     color: #ffffff;
     font-family: 'Clash Display', sans-serif;
@@ -2636,8 +2714,8 @@ body {
 .contact-info h2 {
     font-size: 12px;
     letter-spacing: 2px;
-    color: #00d9ff;
-    font-weight: 700;
+    color: #0ea5e9;
+    font-weight: 800;
     margin-bottom: 14px;
     text-transform: uppercase;
 }
@@ -2655,7 +2733,7 @@ body {
 }
 
 .contact-details p {
-    font-family: "inter", sans-serif;
+    font-family: "Clash Display", sans-serif;
     font-size: 16px;
     color: var(--section-muted);
     /* soft gray for details */
@@ -2716,7 +2794,7 @@ body {
 .contact-form textarea::placeholder,
 .contact-form select::placeholder {
     color: var(--field-placeholder);
-    font-weight: 500;
+    font-weight: 600;
 }
 
 
@@ -2787,7 +2865,7 @@ body {
     border: none;
     padding: 14px 24px;
     border-radius: 12px;
-    font-weight: 600;
+    font-weight: 700;
     cursor: pointer;
     transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
     box-shadow: 0 8px 20px rgba(0, 217, 255, 0.35);
@@ -2885,7 +2963,7 @@ body {
     background: #1bb36b;
     color: #fff;
     font-size: 0.75rem;
-    font-weight: 700;
+    font-weight: 800;
     padding: 6px 14px;
     border-radius: 20px;
     margin-bottom: 15px;
@@ -2955,11 +3033,8 @@ body {
 
 .programs-header .section-title {
     font-size: clamp(2rem, 5vw, 2.75rem);
-    font-weight: 700;
-    background: linear-gradient(135deg, #38bdf8 0%, #0ea5e9 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    font-weight: 800;
+    color: #0ea5e9;
     margin-bottom: 16px;
     padding: 0 10px;
 }
@@ -3035,15 +3110,15 @@ body {
 
 .program-card .price {
     font-size: 1.875rem;
-    font-weight: 800;
+    font-weight: 900;
     margin-bottom: 16px;
     color: #0ea5e9;
-    font-family: "inter", sans-serif;
+    font-family: "Clash Display", sans-serif;
 }
 
 .program-card .description {
     font-size: 1rem;
-    font-weight: 1000;
+    font-weight: 900;
     color: #64748b;
     margin-bottom: 10px;
     line-height: 1.5;
@@ -3083,7 +3158,7 @@ body {
     color: #ffffff;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
     font-size: 0.75rem;
-    font-weight: 700;
+    font-weight: 800;
     padding: 6px 12px;
     border-radius: 20px;
     display: inline-block;
@@ -3116,7 +3191,7 @@ body {
     content: "✓";
     color: #111827;
     margin-right: 10px;
-    font-weight: 700;
+    font-weight: 800;
     font-size: 1rem;
     flex-shrink: 0;
     margin-top: 1px;
@@ -3131,7 +3206,7 @@ body {
     background: linear-gradient(135deg, #38bdf8 0%, #0ea5e9 100%);
     color: #ffffff;
     font-size: 1.0625rem;
-    font-weight: 600;
+    font-weight: 700;
     text-align: center;
     text-decoration: none;
     border: none;
@@ -3355,7 +3430,7 @@ body {
 /* CARD CONTENT */
 /* .program-card h4 {
     font-size: 1rem;
-    font-weight: 700;
+    font-weight: 800;
     color: #111;
     margin-bottom: 10px;
     line-height: 1.3;
@@ -3363,14 +3438,14 @@ body {
 
 .price {
     font-size: 1.2rem;
-    font-weight: 500;
+    font-weight: 600;
     color: #0f172a;
     margin-bottom: 20px;
 }
 
 .vip-highlight .price {
     color: #138a40;
-    font-weight: 700;
+    font-weight: 800;
 }
 
 .description {
@@ -3405,8 +3480,8 @@ body {
 
 .booking-title {
     font-size: clamp(1.9rem, 4vw, 2.5rem);
-    font-weight: 800;
-    color: var(--booking-title);
+    font-weight: 900;
+    color: #0ea5e9;
     margin-bottom: 15px;
     padding-top: 50px;
 }
@@ -3463,7 +3538,7 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    font-weight: 800;
+    font-weight: 900;
     font-size: 0.9rem;
     box-shadow: 0 4px 10px rgba(27, 179, 107, 0.3);
 }
@@ -3478,7 +3553,7 @@ body {
 
 .step-card h3 {
     font-size: 1.25rem;
-    font-weight: 700;
+    font-weight: 800;
     color: var(--step-heading);
     margin-bottom: 15px
 }
@@ -3505,12 +3580,12 @@ body {
     font-size: 0.85rem;
     color: var(--payment-text);
     font-weight: 900;
-    font-family: "inter", sans-serif;
+    font-family: "Clash Display", sans-serif;
 }
 
 .acc-num {
     font-size: 1.1rem !important;
-    font-weight: 800;
+    font-weight: 900;
     color: var(--acc-color);
     letter-spacing: 1.2px;
 }
@@ -3523,7 +3598,7 @@ body {
     padding: 12px 20px;
     border-radius: 8px;
     text-decoration: none;
-    font-weight: 700;
+    font-weight: 800;
     font-size: 0.9rem;
     transition: 0.3s;
     width: 100%;
@@ -3586,7 +3661,7 @@ body {
     background: linear-gradient(180deg, var(--footer-bg) 0%, var(--footer-bg-2) 70%);
     color: var(--footer-text);
     padding: 80px 20px 0;
-    font-family: "clash display", sans-serif;
+    font-family: "Clash Display", sans-serif;
     position: relative;
     overflow: hidden;
 }
@@ -3652,7 +3727,7 @@ body {
 /* Headings */
 .footer-column h3 {
     font-size: 1.4rem;
-    font-weight: 700;
+    font-weight: 800;
     margin-bottom: 25px;
     color: var(--footer-heading);
     letter-spacing: -0.02em;
@@ -3708,7 +3783,7 @@ body {
 .footer-contact-link {
     display: block;
     font-size: 1.2rem;
-    font-weight: 700;
+    font-weight: 800;
     color: var(--footer-link-hover);
     text-decoration: none;
     margin: 15px 0;
@@ -3785,7 +3860,7 @@ body {
     border-radius: 50%;
     text-decoration: none;
     font-size: 0.8rem;
-    font-weight: bold;
+    font-weight: 800;
     transition: transform .2s ease, background .2s ease, border-color .2s ease, box-shadow .2s ease;
 }
 
@@ -3870,8 +3945,8 @@ body {
 
 .why-choose-us-text h2 {
     font-size: 2.6rem;
-    font-weight: 700;
-    margin-bottom: 16px;
+    font-weight: 800;
+    margin-bottom: 24px;
     font-family: "Clash Display", sans-serif;
     color: var(--why-heading);
     letter-spacing: -0.02em;
@@ -3879,14 +3954,14 @@ body {
 
 .why-subtext {
     font-size: 1rem;
-    line-height: 1.7;
+    line-height: 1.65;
     color: var(--why-subtext);
     font-family: "Clash Display", sans-serif;
 }
 
 .highlight2 {
     color: #ffffff;
-    font-weight: 500;
+    font-weight: 600;
 }
 
 /* Grid */
@@ -3952,15 +4027,15 @@ body {
 /* Card text */
 .why-card h4 {
     font-size: 1.25rem;
-    font-weight: 600;
-    margin-bottom: 12px;
+    font-weight: 700;
+    margin-bottom: 16px;
     color: var(--why-card-title);
 }
 
 .why-card p {
     color: var(--why-card-text);
     font-size: 0.95rem;
-    line-height: 1.6;
+    line-height: 1.65;
 }
 
 .why-card {
@@ -4098,7 +4173,7 @@ body {
     justify-content: center;
     color: #fff;
     font-size: clamp(1.2rem, 2.5vw, 3rem);
-    font-weight: 800;
+    font-weight: 900;
     letter-spacing: 0.06em;
     text-transform: uppercase;
     z-index: 3;
@@ -4258,7 +4333,7 @@ body {
         padding: 0.75rem;
         padding-top: clamp(40px, 8vh, 70px);
         letter-spacing: 0.04em;
-        font-weight: 700;
+        font-weight: 800;
     }
 
     .about-hero-card:hover h2 {
@@ -4440,7 +4515,7 @@ body {
     right: 30px;
     color: #fff;
     font-size: 40px;
-    font-weight: bold;
+    font-weight: 800;
     cursor: pointer;
     z-index: 10000;
     background: rgba(0, 0, 0, 0.5);
@@ -4491,15 +4566,7 @@ body {
 
 
 
-@font-face {
-    font-family: 'Clash Display';
-    src: url('/fonts/ClashDisplay_Complete/Fonts/OTF/ClashDisplay-Extralight.otf') format('opentype'),
-        url('/fonts/ClashDisplay_Complete/Fonts/WOFF/ClashDisplay-Extralight.woff') format('woff');
-    font-weight: 200;
-    font-style: normal;
-    font-display: swap;
 
-}
 
 
 .achievement-card,

@@ -7,12 +7,10 @@ const KEY = "theme";
 export function useTheme() {
   const getInitial = (): Theme => {
     const saved = localStorage.getItem(KEY);
-    if (saved === "light" || saved === "dark") return saved;
-
-    const prefersDark =
-      window.matchMedia?.("(prefers-color-scheme: dark)")?.matches ?? false;
-
-    return prefersDark ? "dark" : "light";
+    if (saved === "light" || saved === "dark") {
+      return saved;
+    }
+    return "light"; // default theme
   };
 
   const [theme, setTheme] = useState<Theme>(getInitial);

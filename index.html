@@ -57,6 +57,18 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
     rel="stylesheet" />
+    <script>
+  (function () {
+    const KEY = "theme";
+    const saved = localStorage.getItem(KEY);
+    const theme =
+      saved === "dark" || saved === "light"
+        ? saved
+        : "light";
+
+    document.documentElement.setAttribute("data-theme", theme);
+  })();
+</script>
 </head>
 
 <body>
